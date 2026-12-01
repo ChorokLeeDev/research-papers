@@ -47,11 +47,11 @@ Putting it together: the trace remembers a synapse's earlier influence, the lear
 
 First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
-Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. You pick one by the trade-off you want—Symmetric for maximum accuracy, Random or Adaptive for stricter biological plausibility."
+Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. Accuracy is similar across the three—the real difference is biological plausibility, since Symmetric needs weight sharing and the other two avoid it."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
-"So far the learning signal used a supervised target—the gap between the output and its label. But what if there's no target, only rewards, as in reinforcement learning?
+"So far, we built the learning signal from the gap between an output and its target. But rewards don't give us a correct output to compare against. Reward-based e-prop handles that case.
 
 The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—like dopamine—gate the update. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise—so one agent learns stably, with no replay buffer."
 
