@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~950 spoken words ≈ 6:19 (150 wpm) to 7:36 (125 wpm); ~7:01 at a normal 135 wpm. Aim brisk to stay under the 7-min target, and finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~975 spoken words ≈ 6:30 (150 wpm) to 7:48 (125 wpm); ~7:13 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, the easiest trims are the Slide 2 BPTT recap and the Slide 7 benchmark numbers. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -37,7 +37,7 @@ The second factor, in **blue**, is the eligibility trace e_ji^t. Think of it as 
 
 The first factor, in **green**, is the learning signal L_j^t: neuron-specific feedback on how neuron j's activity relates to the error. Ideally that's the full effect of a spike on the total error—but that includes future, indirect effects, which BPTT only gets by going backward in time (Figure 1c, top). Because e-prop updates online, in real time, it can't wait to see the future—so it approximates: it broadcasts the error available right now back to each neuron through feedback weights (Figure 1d, bottom). It keeps the current error but drops future effects routed through other neurons—the one approximation in e-prop.
 
-Putting it together: the trace remembers a synapse's earlier influence, the learning signal tells neuron j how its activity relates to the error, and multiplying the two tells each synapse how to change. The next slide shows the concrete broadcast mechanism and its variants."
+Putting it together: the trace remembers a synapse's earlier influence, the learning signal tells neuron j how its activity relates to the error, and multiplying the two tells each synapse how to change. The next slide shows the concrete broadcast mechanism."
 
 > *Presenter note (not spoken): spikes are non-differentiable, so the trace uses a smooth pseudo-derivative as a stand-in for the spike's slope. Mention only if asked.*
 
@@ -47,11 +47,11 @@ Putting it together: the trace remembers a synapse's earlier influence, the lear
 
 First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
-Second, the learning signal L_j^t is the broadcast I mentioned: send the current output error back to each neuron through feedback weights B_jk. There are three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random feedback weights; and Adaptive updates the feedback weights locally."
+Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. You pick one by the trade-off you want—Symmetric for maximum accuracy, Random or Adaptive for stricter biological plausibility."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
-"What if there are no target labels—only rewards, as in reinforcement learning?
+"So far the learning signal used a supervised target—the gap between the output and its label. But what if there's no target, only rewards, as in reinforcement learning?
 
 The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—like dopamine—gate the update. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise—so one agent learns stably, with no replay buffer."
 
