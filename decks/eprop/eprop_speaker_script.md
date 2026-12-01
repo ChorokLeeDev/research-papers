@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1005 spoken words ≈ 6:42 (150 wpm) to 8:02 (125 wpm); ~7:26 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1025 spoken words ≈ 6:50 (150 wpm) to 8:12 (125 wpm); ~7:36 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -45,7 +45,7 @@ Putting it together: the trace remembers a synapse's earlier influence, the lear
 
 "Now the concrete mechanism—how we build both pieces.
 
-First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
+First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. The ψ in that formula is just a smooth stand-in for the spike's slope, since a spike itself isn't differentiable. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
 Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. The main difference is biological plausibility—Symmetric needs weight sharing, while Random and Adaptive avoid it."
 
