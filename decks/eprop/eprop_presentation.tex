@@ -1,0 +1,281 @@
+\documentclass[aspectratio=43,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{fontspec}
+
+% tighter lists + smaller body so content clears the footer in 4:3
+\setbeamertemplate{itemize/enumerate body begin}{\small}
+\setlength{\leftmargini}{1.4em}
+\setbeamersize{text margin left=1.2em,text margin right=1.2em}
+
+% ---- Prof. Sang Wan Lee palette ----
+\definecolor{LeeRed}{HTML}{A6271F}      % section labels, key terms, "why?"
+\definecolor{LeeGreen}{HTML}{2E8B4F}    % one class of quantity (observed/expectation)
+\definecolor{LeeBlue}{HTML}{3A6BB0}     % title rule / accents
+\definecolor{RuleBlue}{HTML}{C7D6EC}    % thin light-blue rule under title
+\definecolor{Hi}{HTML}{FFF24A}          % yellow highlight
+
+% observed-vs-estimate color code kept from class convention
+\newcommand{\obs}[1]{\textcolor{LeeGreen}{#1}}   % observed / expectation
+\newcommand{\est}[1]{\textcolor{LeeRed}{#1}}     % estimate / target
+
+% Slide 4 only: match the paper's Fig. 1 convention
+% (blue = eligibility trace, green = learning signal)
+\newcommand{\trace}[1]{\textcolor{LeeBlue}{#1}}  % eligibility trace (paper blue)
+\newcommand{\signal}[1]{\textcolor{LeeGreen}{#1}} % learning signal (paper green)
+\newcommand{\key}[1]{\textcolor{LeeRed}{\textbf{#1}}}
+\newcommand{\hi}[1]{\colorbox{Hi}{#1}}
+
+% ---- Lee-style frame title: bold black, left, thin blue rule under ----
+\setbeamercolor{frametitle}{fg=black,bg=white}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.2em}\insertframetitle%
+  \vspace{0.1em}\par%
+  {\color{RuleBlue}\rule{\textwidth}{1.2pt}}\par%
+}
+
+% rubric tag removed (was the professor's template marking)
+\newcommand{\rubric}[1]{}
+
+% compress list spacing
+\setbeamertemplate{itemize items}[triangle]
+\makeatletter
+\def\@listi{\leftmargin\leftmargini \topsep 2pt \parsep 0pt \itemsep 2pt}
+\let\@listI\@listi
+\makeatother
+
+% ---- footer: page number only (grey circle, bottom-right) ----
+\setbeamertemplate{footline}{%
+  \vspace{0.2em}%
+  \hspace*{\fill}%
+  \tikz\node[draw=gray!60,circle,inner sep=1.2pt,font=\tiny\color{gray!80}]{\insertframenumber};%
+  \hspace{0.4em}\vspace{0.3em}%
+}
+
+\newcommand{\eqnum}[1]{\hfill{\color{LeeRed}\dots\dots\ (#1)}}
+
+\begin{document}
+
+% ---------------------------------------------------------------- Title
+\begin{frame}[plain]
+  \vspace{0.3em}
+  {\color{LeeBlue}\bfseries\large BCS541 Neuroscience-inspired Artificial Intelligence}\par
+  \vspace{3.2em}
+  \hspace{1.5em}{\color{LeeRed}\bfseries\LARGE Paper presentation}\par
+  \vspace{0.6em}
+  \hspace{3em}{\color{LeeBlue}\bfseries\Large A solution to the learning dilemma}\par
+  \hspace{3em}{\color{LeeBlue}\bfseries\Large for recurrent networks of spiking neurons}\par
+  \vspace{0.4em}
+  \hspace{3em}{\color{gray}\normalsize Bellec et al., \textit{Nature Communications} 11:3625 (2020) --- \textbf{e-prop}}\par
+  \vspace{3.0em}
+  \centering\textbf{\large 20253974}\par
+  \vfill
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 1
+\begin{frame}{Background: Why this work?}
+  \rubric{1 slide, 10\%}
+  \key{Core question.} How can the brain learn in \textbf{recurrent, spiking} networks?
+  \vspace{0.5em}
+  \begin{itemize}
+    \item Deep nets train feedforward with backprop. RNNs use \key{BPTT}
+      (Backprop Through Time): unroll along time, then backpropagate.
+  \end{itemize}
+  \vspace{0.3em}
+  \key{The learning dilemma --- why BPTT is implausible as the brain's rule:}
+  \begin{itemize}
+    \item Must \obs{store} every intermediate state at every time step.
+    \item Sends gradients \obs{backward through time} --- no ``signal back in time'' in the brain.
+    \item Same demands make it \obs{unattractive for on-chip learning} on neuromorphic chips (Loihi, SpiNNaker).
+  \end{itemize}
+  \vspace{0.6em}
+  \begin{center}
+    \fcolorbox{LeeRed}{white}{\parbox{0.9\textwidth}{\centering
+    \textbf{Goal:} a \key{biologically plausible} (online, local) rule that still
+    approaches BPTT $\Rightarrow$ \key{e-prop}.}}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 2
+\begin{frame}{Related works \& challenge}
+  \rubric{1 slide, 10\%}
+  \key{A. Two puzzle pieces from neuroscience}
+  \begin{enumerate}
+    \item \textbf{Eligibility traces} --- a presynaptic spike leaves a molecular trace
+      (Ca\textsuperscript{2+}, CaMKII) for \est{100s of ms--seconds}; a later top-down signal triggers plasticity.
+    \item \textbf{Top-down learning signals} --- dopamine etc., sent \est{differently to different populations}.
+  \end{enumerate}
+  \vspace{0.4em}
+  \key{B. Prior approaches and their limits}
+  \begin{itemize}
+    \item \textbf{BPTT} --- best performance, biologically implausible.
+    \item \textbf{FORCE / reservoir} --- each rule needs \emph{all other} synapse values; supervised only.
+    \item \textbf{RTRL} --- online; exact $\mathcal{O}(n^4)$, with cheaper $\mathcal{O}(n^3)$/$\mathcal{O}(n^2)$ approximations.
+    \item \textbf{Broadcast / Feedback Alignment} --- developed for feedforward nets; trails backprop on hard image classification.
+  \end{itemize}
+  \vspace{0.4em}
+  \begin{center}
+  {\color{LeeRed}\bfseries Challenge:} online + local + biological + BPTT-level + into RL
+  --- {\itshape nobody had done all at once.}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 3
+\begin{frame}{Methods 1: re-factorizing the gradient}
+  \rubric{3 slides, 30\%}
+  \key{A. The heart of e-prop} --- rewrite BPTT's loss gradient:
+  \[
+    \frac{dE}{dW_{ji}} \;=\; \sum_t \signal{\frac{dE}{dz_j^t}}
+      \;\trace{\left[\frac{dz_j^t}{dW_{ji}}\right]_{\text{local}}}
+      \;=\; \sum_t \signal{L_j^t}\,\trace{e_{ji}^t} \eqnum{1}
+  \]
+  \begin{columns}[T]
+  \begin{column}{0.46\textwidth}
+  \begin{itemize}\small
+    \item \trace{2nd factor} $=$ \trace{eligibility trace $e_{ji}^t$}: \textbf{local},
+      future-independent $\Rightarrow$ computed \textbf{forward}, locally, \& \emph{exact}.
+    \item \signal{1st factor} $=$ \signal{learning signal $L_j^t$} (ideal $dE/dz_j^t$):
+      BPTT gets it going \emph{backward}; online e-prop must \key{approximate} it.
+    \item Colors follow the paper's Fig.~1: \trace{blue $=$ eligibility trace},
+      \signal{green $=$ learning signal}.
+  \end{itemize}
+  \vspace{0.3em}
+  {\footnotesize\itshape Factorization is an exact identity; only the online
+  learning signal is approximated.}
+  \end{column}
+  \begin{column}{0.52\textwidth}
+    \centering
+    \includegraphics[width=0.9\linewidth]{assets/fig1c_band-03.png}\\[0.15em]
+    \includegraphics[width=0.9\linewidth]{assets/fig1d_only-03.png}\\[-0.1em]
+    {\scriptsize Fig.~1c (top): \est{BPTT} backward (left arrow).
+    Fig.~1d (bottom): e-prop forward \trace{traces} $+$ \signal{$L_j^t$}.}
+  \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 4
+\begin{frame}{Methods 2: trace \& learning signal}
+  \rubric{Methods cont'}
+  \key{A. Eligibility trace} --- shape depends on the neuron model
+  \begin{itemize}
+    \item \textbf{LIF} (state $=v$): low-pass filter of presynaptic spikes,\;
+      $\obs{e_{ji}^{t+1}}=\psi_j^{t+1}\,\mathcal{F}_\alpha(z_i^t)$\; ($\psi_j^{t+1}$ = pseudo-derivative of the spike).
+    \item \textbf{ALIF} (adaptive threshold, state $=[v,a]$): the eligibility
+      \emph{vector} $\boldsymbol{\epsilon}$ is \textbf{2-D}, but the scalar trace
+      $\obs{e_{ji}^t}$ gains a \hi{slow component lasting 100s of ms--seconds}
+      $\Rightarrow$ the \key{main driver} of e-prop's power (LSTM-like long memory).
+  \end{itemize}
+  \vspace{0.2em}
+  \key{B. Learning signal} --- how it is approximated
+  \[
+    \est{L_j^t} = \sum_k B_{jk}\,\est{\bigl(y_k^t - y_k^{*,t}\bigr)} \eqnum{4}
+  \]
+  \begin{center}\small
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Variant} & $B_{jk}$ & \textbf{Biological plausibility} \\
+    \midrule
+    Symmetric & $=W_{kj}^{\text{out}}$ & needs weight sharing (least) \\
+    Random    & fixed random          & most (Broadcast-Alignment style) \\
+    Adaptive  & evolves by local rule & plausible \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 5
+\begin{frame}{Methods 3: reward-based e-prop (deep RL)}
+  \rubric{Methods cont'}
+  \key{A. Supervised has targets; RL has only rewards}
+  \begin{itemize}
+    \item Combine \textbf{actor--critic} with e-prop: the LSNN learns \textbf{value $V(t)$}
+      (critic) \emph{and} a \textbf{stochastic policy} (actor) at once.
+    \item Neuron-specific learning signals (sampled-action deviation + critic terms)
+      are \est{combined with a separate global reward-prediction-error} signal
+      $\;\est{\delta^t}=r^t+\gamma V^{t+1}-V^t$ (the dopamine role).
+  \end{itemize}
+  \vspace{0.2em}
+  \key{B. Plasticity rule (3-factor)}
+  \[
+    \Delta W_{ji}^t = -\eta\,\est{\delta^t}\,
+      \mathcal{F}_\gamma\!\bigl(\est{L_j^t}\,\obs{\bar e_{ji}^t}\bigr) \eqnum{5}
+      \qquad \text{\footnotesize$\obs{\bar e}=\mathcal{F}_\kappa(\obs{e})$: low-pass filtered trace}
+  \]
+  \begin{itemize}
+    \item Unlike classic $\Delta W=\eta\delta\,e$, e-prop combines \obs{trace} with
+      \est{learning signal} \emph{first} $\Rightarrow$ \key{much lower-noise} gradients.
+    \item \textbf{Stable without replay / parallel agents:} schedule of
+      \hi{increasing episode lengths} + learning rate $\propto 1/\text{length}$.
+  \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 6
+\begin{frame}{Summary of key results}
+  \rubric{1 slide, 10\%}
+  \begin{center}\small\textbf{Three tasks --- all approach BPTT, all online.}\end{center}
+  \vspace{-0.5em}
+  \begin{columns}[T]
+  \begin{column}{0.49\textwidth}
+  \key{1. TIMIT phonemes} {\scriptsize(supervised; \emph{symmetric} e-prop --- random/adaptive similar, Suppl.~Fig.~2)}
+  \begin{itemize}\scriptsize
+    \item Framewise (\textbf{800} neurons): global 52\% $\to$ \hi{e-prop 34.6\%} $\to$ BPTT 32.9\%
+    \item Sequence (\textbf{2400} neurons): global 60\% $\to$ \hi{e-prop 26.4\%} $\to$ BPTT 24.7\%
+    \hfill{\scriptsize(two different tasks/networks)}
+  \end{itemize}
+  \end{column}
+  \begin{column}{0.49\textwidth}
+    \centering\includegraphics[width=0.93\linewidth]{assets/fig2c.png}\\[-0.2em]
+    {\scriptsize Fig.~2c: framewise (800) \& sequence (2400) error.}
+  \end{column}
+  \end{columns}
+  \vspace{-0.1em}
+  \key{2. Hard temporal credit assignment} (Fig.~3, rodent task)
+  \begin{itemize}\small
+    \item Cues in first 1050\,ms; loss non-zero only after 2100\,ms (supervised in last 150\,ms;
+      reward-only: Suppl.~Fig.~5).
+    \item \est{Solvable only with ALIF neurons} --- slow trace = ``highway'' to the future;
+      plain LIF fails even with BPTT.
+  \end{itemize}
+  \key{3. Atari} (reward-based deep RL)
+  \begin{itemize}\small
+    \item \textbf{Pong}: A3C-LSTM-level, \est{online single agent}. \textbf{Fishing Derby}: matches LSTM reference.
+  \end{itemize}
+  \vspace{-0.2em}
+  \begin{center}\footnotesize
+  {\color{LeeRed}$\Rightarrow$} BPTT-level, online + local + biological (framewise TIMIT $<$12\,Hz --- sparse).
+  \end{center}
+\end{frame}
+
+% ---------------------------------------------------------------- Slide 7
+\begin{frame}{Critics / my own suggestions}
+  \rubric{1 slide + Q\&A, 40\%}
+  \key{A. Honest limitations (as the author)}
+  \begin{enumerate}\small
+    \item \textbf{Still an approximation --- drops route (ii).} Uses only $\partial E/\partial z_j^t$,
+      ignoring my spike's indirect effect on future loss \emph{via other neurons}
+      $\Rightarrow$ \emph{symmetric} e-prop falls behind BPTT when loss is salient late
+      (add a hidden layer $\to$ fails; Suppl.~Fig.~8).
+    \item \textbf{Slower convergence} than BPTT.
+    \item \textbf{Symmetric needs weight sharing} --- best version is least biological;
+      random e-prop is \emph{expected} to degrade on hard classification (not yet shown).
+    \item \textbf{$\mathcal{O}(n^2)$ memory} --- a burden for very large networks.
+    \item \textbf{Unverified prediction:} trace time constant \emph{correlated with}
+      the postsynaptic firing-history time constant.
+  \end{enumerate}
+  \key{B. My own suggestions}
+  \begin{itemize}\small
+    \item Push further on route (ii): the paper already combines e-prop with
+      \emph{synthetic gradients} (ref.~31/52) --- extend that as a systematic ablation.
+    \item Replace the crude triangular pseudo-derivative with a learnable surrogate.
+    \item Real on-chip demo on Loihi / SpiNNaker; measure energy--accuracy (so far only proposed).
+    \item Neuron populations with diverse time constants for different delay ranges.
+  \end{itemize}
+\end{frame}
+
+\end{document}
