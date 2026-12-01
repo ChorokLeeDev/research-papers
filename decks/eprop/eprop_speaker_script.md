@@ -47,7 +47,7 @@ Putting it together: the trace remembers a synapse's earlier influence, the lear
 
 First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
-Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. Accuracy is similar across the three—the real difference is biological plausibility, since Symmetric needs weight sharing and the other two avoid it."
+Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. On TIMIT the three performed similarly—the main difference is biological plausibility, since Symmetric needs weight sharing and the other two avoid it."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
