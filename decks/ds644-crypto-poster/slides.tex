@@ -1,11 +1,13 @@
 % DS644 poster — ARCHIVE LaTeX version of the A4->A0 panels.
-% The editable master is panels.pptx; this mirrors its corrected claims for the
-% research-papers/decks snapshot. 11 A4-LANDSCAPE pages; print at 100% and tile
-% 4x3 onto A0 (see print_and_mount.md). Compile with xelatex.
-\documentclass{article}
+% The editable master is panels.pptx; this mirrors its structure and corrected
+% claims for the research-papers/decks snapshot. 13 A4-LANDSCAPE pages; print at
+% 100% and tile onto A0 (see print_and_mount.md). Compile with xelatex.
+\documentclass[12pt]{article}
 \usepackage[a4paper,landscape,margin=14mm]{geometry}
 \usepackage{graphicx}
 \usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
 \usepackage{fontspec}
 \usepackage{xeCJK}
 \setCJKmainfont{Apple SD Gothic Neo}
@@ -17,132 +19,192 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
+% body text enlarged for A0 viewing distance (panels are mounted, read from afar)
+\newcommand{\panelbody}[1]{{\fontsize{18}{24}\selectfont #1}}
+\newcommand{\panelsmall}{\fontsize{15}{20}\selectfont}
+\newcommand{\bridge}[1]{\par\vfill{\fontsize{16}{20}\selectfont\color{accent}\itshape $\rightarrow$\ #1}}
 \newcommand{\panel}[3]{%
-  \hfill{\bfseries\large\textcolor{accent!60}{#1/11}}\par\vspace{-0.5em}
-  {\fontsize{30}{34}\selectfont\bfseries\color{accent} #2}\par
-  \vspace{2mm}{\color{accent!35}\hrule height 2.4pt}\vspace{6mm}\par
-  {\large #3}\clearpage}
+  \hfill{\bfseries\Large\textcolor{accent!60}{#1/13}}\par\vspace{-0.6em}
+  {\fontsize{36}{40}\selectfont\bfseries\color{accent} #2}\par
+  \vspace{2.5mm}{\color{accent!35}\hrule height 3pt}\vspace{7mm}\par
+  \panelbody{#3}\clearpage}
 
 \begin{document}
 
 % 1 — TITLE
-\hfill{\bfseries\large\textcolor{accent!60}{1/11}}\par
-\vspace*{2.2cm}
+\hfill{\bfseries\Large\textcolor{accent!60}{1/13}}\par
+\vspace*{2cm}
 \begin{center}
-  {\fontsize{48}{54}\selectfont\bfseries Does Volatility Cause Volatility?}\\[10mm]
-  {\LARGE A leave-one-out market instrument for next-day volatility persistence in crypto}\\[12mm]
+  {\fontsize{46}{52}\selectfont\bfseries Does Volatility Cause Volatility?}\\[9mm]
+  {\LARGE A leave-one-out market instrument for next-day volatility persistence in crypto}\\[11mm]
   {\large DS644 Advanced Econometrics \;$\cdot$\; Student 20253974}\\[4mm]
-  {\large 10 coins \;$\cdot$\; daily \;$\cdot$\; 2020-01-01 to 2025-10-29 \;$\cdot$\; N = 20{,}961}\\[8mm]
-  {\large\itshape IV (2SLS) \;$\cdot$\; Panel FE \;$\cdot$\; WLS sensitivity \;$\cdot$\; DiD \;$\cdot$\; Discrete choice}
+  {\large 10 coins \;$\cdot$\; daily \;$\cdot$\; 2020-01-01 to 2025-10-29 \;$\cdot$\; N = 20{,}961 coin-days}\\[8mm]
+  {\large\itshape IV (2SLS) \;$\cdot$\; Panel FE \;$\cdot$\; WLS \;$\cdot$\; Discrete choice \;$\cdot$\; DiD}
 \end{center}\clearpage
 
-% 2 — Q&A (두괄식)
+% 2 — Q&A
 \panel{2}{Research Question \& Answer}{
 {\color{accent}\bfseries Research question}\par\vspace{1mm}
-Does a coin's own return volatility today raise its volatility tomorrow once we try to handle
-endogeneity (common drivers + measurement error)?\par\vspace{4mm}
+Does a coin's own return volatility today raise its volatility tomorrow, once we try to handle
+endogeneity (common drivers + measurement error)?\par\vspace{5mm}
 {\color{accent}\bfseries Answer (this poster)}\par\vspace{1mm}
 {\Large\key{Persistence coefficient $\beta \approx 0.71$ (2SLS); $\approx 0.705$ (FE/OLS).}}\par\vspace{3mm}
 A candidate leave-one-out market instrument, inside a two-way (coin, day) fixed-effects panel, gives
-$\beta \approx 0.708$ (SE 0.010), stable across OLS/FE and a WLS sensitivity check.\par\vspace{3mm}
-{\small\textbf{Scope: a 2SLS persistence estimate with UNVERIFIED causal interpretation.} The
-lead-instrument result raises exclusion concerns (lead $\beta$ 1.46 > contemporaneous 0.71); causal
-interpretation remains unverified. Not structural.}}
+$\beta \approx 0.708$ (SE 0.010), stable across OLS/FE and a WLS check.\par\vspace{3mm}
+{\panelsmall\textbf{Scope: a 2SLS persistence estimate with UNVERIFIED causal interpretation.} The
+lead-instrument result (1.46 > 0.71) raises exclusion concerns; the causal reading stays unverified.}
+\bridge{First, what the data and the regression actually are.}}
 
-% 3 — Why OLS fails
-\panel{3}{Why a Naive Regression Fails}{
+% 3 — DATA & SETUP
+\panel{3}{Data \& Setup}{
+\key{One observation = one coin on one day.} 10 major coins, daily, 2020-01-01 to 2025-10-29,
+N = 20{,}961 coin-days (unbalanced --- Solana lists later).\par\vspace{4mm}
+\textbf{Two distinct data feeds:} (1) daily close-to-close returns from Binance daily candles;
+(2) a \emph{separately imported daily RV series}, computed from 5-minute returns. Daily candles do
+not supply the intraday moves RV needs.\par\vspace{4mm}
+\textbf{Realized variance (RV):} how much a coin bounced that day --- each day's 5-min returns squared
+and summed. Bigger = wilder day.\par\vspace{4mm}
+\textbf{The regression:} next-day log RV ($y$) on today's own log RV ($x$), with coin FE + day FE.
+Everything else is about trusting that one coefficient $\beta$.
+\bridge{A plain regression of $y$ on $x$ can mislead the causal interpretation --- two reasons.}}
+
+% 4 — Why OLS fails
+\panel{4}{Why a Naive Regression Fails}{
 Regressing tomorrow's volatility on today's can be \textbf{biased} for its causal reading:\par\vspace{3mm}
 \textbf{1. \key{Common drivers}} --- persistent market-wide forces move today's and tomorrow's
 volatility together (potential confounding).\par\vspace{2mm}
-\textbf{2. \key{Measurement error}} --- realized variance (RV) is a noisy proxy for latent
-volatility.\par\vspace{4mm}
-{\small Either \emph{can} bias the causal interpretation. $x_{it}=\log RV_{it}$ (own-volatility
-regressor); $y_{it}$ = next-day log RV. We look for variation in $x$ plausibly unrelated to the error
---- an instrument.}}
+\textbf{2. \key{Measurement error}} --- realized variance is a noisy proxy for latent volatility.\par
+\vspace{4mm}
+Either can bias the causal interpretation. So we look for variation in today's volatility plausibly
+unrelated to the error --- an instrument.
+\bridge{The rest of the market supplies that variation.}}
 
-% 4 — Instrument
-\panel{4}{A Candidate Leave-One-Out Instrument}{
-RV = daily 5-minute realized variance (sum of squared 5-min log returns). Instrument coin $i$'s
-volatility with the log of the mean \textbf{raw} RV of the other coins that day:\par\vspace{3mm}
+% 5 — Instrument
+\panel{5}{A Candidate Leave-One-Out Instrument}{
+\textbf{The idea:} on a turbulent day the whole market is turbulent, so the other coins' average
+volatility pushes my coin's volatility today (relevance). The exclusion \emph{hope}: the rest of the
+market reaches my coin's tomorrow only through my coin's today.\par\vspace{4mm}
+Instrument = log of the plain average \textbf{raw} RV of the other coins that day:\par\vspace{2mm}
 \[ z_{it} = \log\!\Big[\tfrac{1}{n_t-1}\textstyle\sum_{j\neq i} RV_{jt}\Big]
    \qquad y_{it} = \beta x_{it} + \alpha_i + \delta_t + \varepsilon_{it} \]
-\vspace{1mm}
-{\small $n_t$ varies (unbalanced panel: SOL starts later). $\alpha_i$ coin FE, $\delta_t$ day
-FE.}\par\vspace{4mm}
-{\small\key{Not a Bartik / shift-share design:} there are no heterogeneous exposure weights. It is a
-mechanically-constructed leave-one-out market average, taken as a candidate instrument.}}
+\vspace{0.5mm}
+{\fontsize{13}{17}\selectfont\color{gray!55} $n_t$ = number of coins with data that day (varies;
+unbalanced panel).}\par\vspace{2mm}
+{\panelsmall\key{Not a Bartik / shift-share design} (no heterogeneous exposure weights) --- a
+mechanically-constructed market average, taken as a candidate instrument.}
+\bridge{Is the candidate actually relevant? The first stage.}}
 
-% 5 — First stage
-\panel{5}{First Stage --- Strong but Negative}{
-\begin{center}\includegraphics[width=0.62\linewidth]{figures/fig1_first_stage.pdf}\end{center}
+% 6 — First stage
+\panel{6}{First Stage --- Relevance}{
+\begin{center}\includegraphics[width=0.52\linewidth]{figures/fig1_first_stage.pdf}\end{center}
 \vspace{2mm}
-{\small\key{Within-coin first stage is NEGATIVE:} $\pi \approx -4.65$, residualized corr
-$\approx -0.82$, cluster $t^2 \approx 80$ ($F \approx 80$), $R^2 \approx 0.67$. Mechanical: given the
-daily sum $S_t$, $z_{it}=\log[(S_t-e^{x_{it}})/(n_t-1)]$ decreases in own $x$. A
-construction/exclusion concern, not a proved algebraic collapse (nonlinear log; day FE do not force
-collinearity).}}
+{\panelsmall\key{Don't be thrown by the minus sign.} A strong instrument only needs to move $x$
+predictably --- direction is irrelevant; strength ($F \approx 80 \gg 10$) is what matters. Negative
+for a bookkeeping reason: hold the day's total volatility $\sim$fixed, and if the other coins are
+high, my coin is relatively low ($\pi \approx -4.65$, corr $\approx -0.82$). A construction/exclusion
+concern, not a proved collapse.}
+\bridge{Feed it through 2SLS $\rightarrow$ the headline estimate.}}
 
-% 6 — Headline
-\panel{6}{Headline --- Persistence Across Methods}{
-\begin{center}\includegraphics[width=0.62\linewidth]{figures/fig2_methods.pdf}\end{center}
+% 7 — Headline figure
+\panel{7}{Headline --- Persistence Across Methods}{
+\begin{center}\includegraphics[width=0.52\linewidth]{figures/fig2_methods.pdf}\end{center}
 \vspace{2mm}
-\textbf{2SLS $\beta \approx 0.708$ (SE 0.010); FE $\approx 0.705$; OLS $\approx 0.705$. Stable across
-methods.}\par\vspace{1mm}
-{\small $\beta$ is the persistence coefficient (next-day log RV on today's), not a demonstrated
-causal effect.}}
+\textbf{2SLS $\beta \approx 0.708$ (SE 0.010); FE $\approx 0.705$; OLS $\approx 0.705$ --- stable.}
+$\beta$ is a persistence coefficient, not a demonstrated causal effect.
+\bridge{The same result as a numeric table.}}
 
-% 7 — WLS
-\panel{7}{WLS --- Sensitivity Check \;\small(Lecture 4)}{
-Inverse-RV weighting applied \emph{after} unweighted two-way demeaning:\par\vspace{3mm}
+% 8 — TABLE 1
+\panel{8}{Table 1 --- Persistence Estimates}{
+\textit{Dependent variable: next-day log realized variance}\par\vspace{4mm}
+{\panelsmall
+\begin{tabular}{@{}l r r r l@{}}
+\toprule
+Method & $\beta$ & Clustered SE & $N$ & Diagnostic \\
+\midrule
+OLS on FE residuals          & 0.7052 & 0.0100 & 20{,}961 & reproduces within-FE $\beta$ \\
+Two-way FE (coin, day)       & 0.7052 & ---    & 20{,}961 & --- \\
+2SLS (leave-one-out IV)      & 0.7078 & 0.0100 & 20{,}961 & first-stage $F=80.0$ ($\pi=-4.65$) \\
+WLS (inverse-RV, sensitivity)& 0.6818 & 0.0211 & 20{,}961 & --- \\
+Over-ID (split instrument)   & 0.7095 & ---    & 20{,}951 & Sargan $p=0.357$ \\
+\bottomrule
+\end{tabular}}\par\vspace{5mm}
+{\fontsize{13}{17}\selectfont\color{gray!55} ``OLS on FE residuals'' is run on the two-way
+within-transformed data, so it reproduces the within-FE $\beta$. SEs clustered by coin ($\sim$10
+clusters $\rightarrow$ approximate). FE and over-ID SEs are not in the frozen set, shown ``---'' not
+invented. The over-ID split instruments average LOG RV within cap groups (not the primary
+log-of-mean-raw-RV construction), on the smaller lead-available sample ($N=20{,}951$). Sargan is
+classical (not cluster-robust); non-rejection $\neq$ exclusion validation.}
+\bridge{Does the persistence estimate hold up under alternative treatments?}}
+
+% 9 — Stress test 1 WLS
+\panel{9}{Stress Test 1 --- Weighting (WLS)}{
+Does inverse-RV weighting (down-weighting the noisiest days) change the answer?\par\vspace{4mm}
 {\Large\key{WLS $\beta \approx 0.682$ (SE 0.021) vs OLS $\beta \approx 0.705$ (SE 0.010).}}\par
-\vspace{2mm} The SE roughly doubles (ratio $\approx 2.10$).\par\vspace{4mm}
-{\small\textbf{This is a sensitivity check.} The SE increased here; this does not establish FGLS
-efficiency.}}
+\vspace{3mm} The point estimate barely moves; the SE roughly doubles (ratio $\approx 2.10$).\par\vspace{4mm}
+{\panelsmall\textbf{A sensitivity check.} The SE increased here; this does not establish FGLS
+efficiency.}
+\bridge{Stress test 2: ask the question as a probability.}}
 
-% 8 — Discrete choice
-\panel{8}{Discrete Choice \;\small(Lecture 9)}{
-Large move = next-day $|r|$ above that coin's own top-decile $|r|$ (per-coin 90th pct). Plain probit
-/ logit for $P(\text{large next-day move})$, with coin indicators $C(\text{coin})$ and the
-leave-one-out market term as an \textbf{included control} (not IV-probit).\par\vspace{3mm}
-{\large\key{Average marginal association $\approx 6.15$ pp per log-RV unit}}\par\vspace{1mm}
-{\small base rate $\approx 9.9\%$ $\cdot$ probit $x$ 0.391 $\cdot$ logit $x$ 0.736 $\cdot$ probit AME
-0.0615.}\par\vspace{3mm}
-{\small\textbf{Read as a LOCAL slope (average derivative),} not a finite $+1$-unit probability jump
-and not an identified causal effect. Large-move thresholds were set over the full return history
-$\Rightarrow$ in-sample association, not prospective prediction.}}
+% 10 — Stress test 2 discrete choice + table 2
+\panel{10}{Stress Test 2 --- Big-Move Probability}{
+\textbf{Same persistence story, asked differently:} does high volatility today raise the chance of a
+large move tomorrow? A ``big-move day'' = tomorrow's $|r|$ in that coin's largest 10\% of
+absolute-return magnitudes (threshold from each coin's full OHLCV return history, before panel
+filtering $\rightarrow$ in-sample).\par\vspace{4mm}
+{\panelsmall
+\begin{tabular}{@{}l r l r@{}}
+\toprule
+Model & $x$-coef & Other statistics & $N$ \\
+\midrule
+Probit (incl.\ market control) & 0.3914 & base 0.099 $\cdot$ AME 0.0615 /log-RV unit & 20{,}961 \\
+Logit (incl.\ market control)  & 0.7364 & --- & 20{,}961 \\
+\bottomrule
+\end{tabular}}\par\vspace{4mm}
+{\panelsmall\textbf{Plain probit / logit (not IV-probit). AME $\approx 6.15$ pp per log-RV unit is an
+average LOCAL slope} --- not a finite $+1$-unit jump and not an identified causal effect.}
+\bridge{Separately, a different question: do event studies move RV?}}
 
-% 9 — DiD event study
-\panel{9}{Identification Discipline --- DiD \;\small(Lecture 8)}{
-\begin{center}\includegraphics[width=0.60\linewidth]{figures/fig4_did_trends.pdf}\end{center}
+% 11 — DiD figure (separate event-based comparison)
+\panel{11}{A Separate Check --- Event Studies (DiD)}{
+\begin{center}\includegraphics[width=0.52\linewidth]{figures/fig4_did_trends.pdf}\end{center}
 \vspace{2mm}
-{\small Treated$-$control weekly gap in log RV. Figure window $\pm$60 calendar days; DiD estimates
-use $\pm$90 calendar days. Group dummy + day dummies, no coin dummies.\par\vspace{1mm}
-\textbf{ETF event treated = BTC, ETH only} (only Bitcoin ETFs were approved 2024-01-10; ETH is in the
-treated set by construction, not ETF-eligible then).}}
+{\panelsmall\textbf{A separate event-based comparison on the same volatility measure:}
+treated$-$control gap in log RV around two shocks. Figure window $\pm$60 calendar days; DiD estimates
+use $\pm$90 calendar days. Group dummy + day dummies, no coin dummies.
+\textbf{ETF event treated = BTC, ETH only} (only Bitcoin ETFs approved 2024-01-10; ETH is treated by
+construction, not ETF-eligible then).}
+\bridge{What the two events actually show.}}
 
-% 10 — DiD numbers
-\panel{10}{DiD --- When It Is and Isn't Credible}{
-\textbf{Spot-ETF (2024-01-10):} DiD $+0.208$, $t=1.60$, $N=1{,}810$. Pre-trend slope
-$-0.0019$.\par\vspace{3mm}
-\textbf{China ban (2021-05-21):} DiD $-0.0145$, $t=-0.072$, $N=1{,}770$. Pre-trend slope
-$+0.0053$.\par\vspace{4mm}
-{\small\key{Pre-trend slopes are DESCRIPTIVE} (log-RV units per calendar day), compared against an
-arbitrary 0.005 cutoff --- not statistical tests. We do not claim either event ``passes parallel
-trends''; a market-wide shock has no clean control group.}}
+% 12 — DiD numbers + table
+\panel{12}{DiD --- When It Is and Isn't Credible}{
+{\panelsmall
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Event & DiD & $t$ & $N$ & Pre-trend slope \\
+\midrule
+Spot-ETF (2024-01-10) & $+0.2081$ & $1.60$   & 1{,}810 & $-0.0019$ \\
+China ban (2021-05-21)& $-0.0145$ & $-0.072$ & 1{,}770 & $+0.0053$ \\
+\bottomrule
+\end{tabular}}\par\vspace{5mm}
+\key{Pre-trend slopes are DESCRIPTIVE} (log-RV units per calendar day), compared against an arbitrary
+0.005 cutoff --- not statistical tests.\par\vspace{3mm}
+{\panelsmall We do not claim either event ``passes parallel trends'': a market-wide shock has no clean
+control group. The ETF effect is positive but imprecise ($t=1.60$); the China-ban effect is
+essentially zero.}
+\bridge{What we can and cannot conclude.}}
 
-% 11 — Limitations & provenance
-\panel{11}{Honest Limitations \& Provenance}{
-{\small\key{Exclusion concerns, not proven invalidity:} the lead-instrument result
+% 13 — Limitations & provenance
+\panel{13}{Honest Limitations \& Provenance}{
+{\panelsmall\key{Exclusion concerns, not proven invalidity:} the lead-instrument result
 ($\beta \approx 1.46 >$ contemporaneous 0.71) raises exclusion concerns; causal interpretation remains
 unverified. Split-instrument $\beta \approx 0.710$, Sargan $p \approx 0.357$ --- non-rejection is NOT
-exclusion validation, and classical Sargan is not cluster-robust.\par\vspace{2mm}
+exclusion validation, and classical Sargan is not cluster-robust.\par\vspace{3mm}
 Few coins ($\sim$10) $\Rightarrow$ cluster inference is approximate. No market-beating or
-first-in-literature claim.\par\vspace{2mm}
+first-in-literature claim.\par\vspace{3mm}
 \textbf{Data \& provenance:} daily returns from Binance daily klines, plus a separately-imported
 5-min realized-variance series (daily candles do not supply intraday returns); 10 coins, 2020-01-01
 to 2025-10-29 ($N=20{,}961$). Panel SHA-256 f5a81ec0\ldots f0ca; frozen results in analysis/results;
 numbers recomputed in source\_audit.json. Discrete-choice framing verified against Lecture 9 (Jihee
-Kim, KAIST). Refs: Andersen \& Bollerslev (1998) realized variance; Goldsmith-Pinkham, Sorkin \& Swift
-(2020) on shift-share / leave-one-out IV caveats.}}
+Kim, KAIST). Refs: Andersen \& Bollerslev (1998); Goldsmith-Pinkham, Sorkin \& Swift (2020).}}
 
 \end{document}

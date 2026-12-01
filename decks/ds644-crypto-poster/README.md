@@ -4,8 +4,8 @@ Copied PDF snapshot of the DS644 Advanced Econometrics term-project poster,
 following the copied-course-deck convention used for `eprop` and `timeseries`.
 The editable source-of-truth lives in the course repo.
 
-- [A4 panels PDF](panels.pdf): 11 A4-landscape panels; print at 100% and tile
-  4×3 onto one A0 board (A0 = 8×A4 by area; see [print & mount](print_and_mount.md)).
+- [A4 panels PDF](panels.pdf): 13 A4-landscape panels; print at 100% and tile
+  4×4 onto one A0 board (13 panels, last 3 cells blank; see [print & mount](print_and_mount.md)).
 - [Editable PowerPoint](panels.pptx) — the editable master.
 - [Archive LaTeX](slides.tex) and [its PDF](slides.pdf).
 - [A0 assembled preview](a0_preview.png).

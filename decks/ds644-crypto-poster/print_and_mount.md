@@ -5,64 +5,60 @@ slides themselves.
 
 ## What to print
 
-`panels.pdf` — 11 pages, A4 **landscape** (297 × 210 mm), exported from
+`panels.pdf` — 13 pages, A4 **landscape** (297 × 210 mm), exported from
 `panels.pptx`.
 
-## Capacity (why 11 panels fit)
+## Capacity
 
 - By area, floor(A0 / A4) = **16**. A0 landscape is 1189 × 841 mm; A4 landscape
   is 297 × 210 mm.
-- A clean grid is **4 columns × 4 rows** of A4-landscape = 1188 × 840 mm, i.e.
-  the whole A0 with ~0.5 mm to spare per edge. That is a no-gap ideal, not a
-  forgiving glue layout.
 - Practical layout with trim + gutters: trim **5 mm off each edge** of every A4
   print → **287 × 200 mm** panel, then leave **10 mm gutters** between panels.
 
-## Chosen layout: 11 panels in a 4 × 3 grid (one cell blank)
+## Layout: 13 panels in a 4 × 4 grid (last 3 cells blank)
 
-- Block size: 4 × 287 + 3 × 10 (gutters) = **1178 mm** wide;
-  3 × 200 + 2 × 10 = **620 mm** high.
-- Centered on A0 landscape → outer margins **5.5 mm horizontal, 110.5 mm
-  vertical** (top and bottom).
-- Place panels left→right, top→bottom in page order. The 12th cell
-  (bottom-right) stays **blank** (or use it for a small QR/credit); do not stretch
-  content to fill it.
+- Block size: 4 × 287 + 3 × 10 = **1178 mm** wide; 4 × 200 + 3 × 10 = **830 mm**
+  high.
+- Centered on A0 landscape → outer margins **5.5 mm on every edge**.
+- Place panels left→right, top→bottom in page order. The bottom row holds panel
+  13 then 3 **blank** cells; do not stretch content to fill them (or use one for
+  a small QR/credit).
 
 ```
-A0 LANDSCAPE (1189 × 841 mm)  —  4 cols × 3 rows, 287×200 panels, 10 mm gutters
-┌──────────────────────────────────────────────────────────┐  ← 110.5 mm top margin
-│  [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]                             │
-│  [ 5 ]   [ 6 ]   [ 7 ]   [ 8 ]                             │
-│  [ 9 ]   [10 ]   [11 ]   [   ]  ← blank                    │
-└──────────────────────────────────────────────────────────┘  ← 110.5 mm bottom margin
+A0 LANDSCAPE (1189 × 841 mm)  —  4 cols × 4 rows, 287×200 panels, 10 mm gutters
+┌─────────────────────────────────────────────────────────┐  ← 5.5 mm top margin
+│  [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]                            │
+│  [ 5 ]   [ 6 ]   [ 7 ]   [ 8 ]                            │
+│  [ 9 ]   [10 ]   [11 ]   [12 ]                            │
+│  [13 ]   [   ]   [   ]   [   ]  ← 3 blank cells           │
+└─────────────────────────────────────────────────────────┘  ← 5.5 mm bottom margin
    ↑ 5.5 mm side margin
 ```
 
-If you prefer no vertical margin, switch to the **4 × 4 / 16-panel** arrangement
-(5.5 mm on every edge) and split the denser panels — but 11 sparse panels read
-better from a distance.
+Reading order is one argument: 1 title → 2 question&answer → **3 data & setup**
+→ 4 why OLS fails → 5 instrument → 6 first stage → 7 headline figure →
+**8 Table 1** → 9/10/11 three stress tests (WLS, big-move probit/logit,
+DiD) → 12 DiD numbers → 13 limitations.
 
 ## Steps
 
-1. **Print `panels.pdf` at 100% / Actual size.** Do NOT select "Fit to page" or
-   "Shrink oversized pages" — scaling breaks the grid math. Landscape, A4,
-   one page per sheet, best quality.
-2. **Trim 5 mm off each edge** of every sheet (287 × 200 mm finished). A guillotine
-   cutter with a ruler guide is cleaner than scissors.
-3. On the A0 board, mark the grid: 5.5 mm left margin, 110.5 mm top margin, then
-   287 mm columns and 200 mm rows separated by 10 mm gutters.
-4. Glue panels 1–11 in reading order; leave the last cell blank.
+1. **Print `panels.pdf` at 100% / Actual size.** Do NOT select "Fit to page" —
+   scaling breaks the grid math. Landscape, A4, one page per sheet, best quality.
+2. **Trim 5 mm off each edge** of every sheet (287 × 200 mm finished).
+3. On the A0 board, mark the grid: 5.5 mm margins all around, 287 mm columns and
+   200 mm rows separated by 10 mm gutters.
+4. Glue panels 1–13 in reading order; leave the final 3 cells blank.
 
 ## Fonts / export checks (done)
 
 - Slide size verified 297 × 210 mm; PDF pages verified 842 × 595 pt (A4
   landscape).
 - Exported from PowerPoint; spot-checked for clipping and font substitution.
-  Greek (β), subscripts and ≈/≤ render via PowerPoint's font fallback.
-- Body text was enlarged for A0 viewing distance (headings ~33 pt, body
-  18–26 pt, captions 14–18 pt on the A4 master).
+  Greek (β), subscripts, ≈/≤/→ render via PowerPoint's font fallback.
+- Body text enlarged for A0 viewing distance (headings ~34 pt, body 18–27 pt,
+  table text 15 pt, captions 14 pt on the A4 master).
 
 ## A0 fit preview
 
-`a0_preview.png` is a scaled render of the full board for checking fit before
-printing. It is NOT the print file — always print `panels.pdf` itself.
+`a0_preview.png` is a scaled render of the full 4×4 board for checking fit
+before printing. It is NOT the print file — always print `panels.pdf` itself.

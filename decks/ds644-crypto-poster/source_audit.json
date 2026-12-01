@@ -24,7 +24,7 @@
     "intraday_rv": "{coin}USDT_rv5m_daily.csv (separately imported 5-min realized variance; daily candles do NOT supply intraday returns)"
   },
   "data_window": "10 coins; 2020-01-01..2025-10-29",
-  "large_move_threshold": "y_bigmove = 1{ |r_next| > per-coin top-decile |r| } (per-coin 90th percentile of |return|)",
+  "large_move_threshold": "y_bigmove = 1{ |r_next| in that coin's largest 10% of |return| magnitudes }; threshold from each coin's full OHLCV return history, before panel filtering (in-sample)",
   "first_stage": {
     "pi": -4.6525,
     "F": 80.0,
@@ -69,7 +69,10 @@
     "placebo_lead_beta": 1.4638,
     "contemporaneous_beta": 0.7079,
     "overid_beta": 0.7095,
+    "overid_N": 20951,
     "sargan_p": 0.3575,
+    "ols_row_note": "the OLS row is OLS on the two-way within-transformed data \u2192 reproduces the within-FE beta",
+    "overid_construction": "split instruments average LOG RV within cap groups (not the primary log-of-mean-raw-RV construction); estimated on the lead-available sample N=20,951",
     "note": "lead placebo > contemporaneous RAISES exclusion concerns but does not prove invalidity; causal interpretation remains unverified; Sargan non-rejection is NOT exclusion validation and classical Sargan is not cluster-robust"
   },
   "references": [
