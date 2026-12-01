@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1035 spoken words ≈ 6:54 (150 wpm) to 8:17 (125 wpm); ~7:40 at a normal 135 wpm. This now needs a brisk pace to fit 7 minutes—the Slide 8 four-pair mapping is the longest section; shorten repeated explanation there first if you need buffer, keeping the verified numbers and comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1075 spoken words ≈ 7:11 (150 wpm) to 8:36 (125 wpm); ~7:58 at a normal 135 wpm. This is now over the 7-minute target even at a fast pace—to get back under, trim one of: the Slide 2 BPTT recap, repeated phrasing in the Slide 8 pairs, or the Slide 4 "putting it together" recap. Keep the verified numbers and comparisons. Finish Slide 4 by the 2:30 mark.
 
 ---
 
@@ -71,17 +71,17 @@ Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the 
 
 ## Slide 8: Limitations and my next tests (~60 sec)
 
-"To wrap up, four limitations, each with the test I'd run.
+"To wrap up, let me give four limitations, and for each, the test I'd run.
 
-One: the online feedback misses some later effects that act through other neurons. Test—learn a predictor of that missing feedback and see how much it helps; the paper already uses such learned feedback, so this pushes it further.
+The first is that the online feedback misses some later effects that travel through other neurons. So I'd learn a predictor of that missing feedback and see how much it helps—and since the paper already uses learned feedback, I'd be pushing that further.
 
-Two: the spike's sensitivity uses a hand-chosen stand-in. Test—let the network learn it and compare.
+The second is that the spike's sensitivity uses a stand-in we pick by hand. There, I'd let the network learn that stand-in and see how it compares.
 
-Three: every connection stores a trace, so large networks need a lot of memory. Test—measure memory and energy on spiking hardware like Loihi or SpiNNaker.
+The third is memory—every connection stores its own trace, so big networks need a lot of it. So I'd measure the real memory and energy cost on spiking hardware, like Loihi or SpiNNaker.
 
-Four: how long a neuron remembers depends on its adaptation setting. Test—compare short- and long-memory neuron groups on tasks with different delays.
+And the fourth is more of an open question: how long a neuron remembers depends on its adaptation setting. So I'd compare short- and long-memory neurons on tasks with different delays.
 
-Thank you—happy to take questions!"
+Thank you—I'm happy to take questions."
 
 > **Presenter notes (not spoken) — Only if asked:**
 >
