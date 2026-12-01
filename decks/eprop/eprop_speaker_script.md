@@ -83,11 +83,14 @@ Four: how long a neuron remembers depends on its adaptation setting. Test—comp
 
 Thank you—happy to take questions!"
 
-> *Presenter note (not spoken) — Only if asked:*
-> *"Later effects through other neurons" (the paper's route (ii)): when neuron j spikes, it changes other neurons' later activity, which changes later error. The online learning signal omits this indirect future feedback; the eligibility trace still keeps each neuron's own past, so delayed learning still works. Concrete example: adding extra hidden layers made symmetric e-prop fail while BPTT still worked.*
-> *Memory cost (the paper's O(n²)): n = number of neurons; a densely connected network has about n² connections, each needing its own trace. More generally the cost scales with the number of connections S, so sparse networks cost less (O(S)).*
-> *Hand-chosen stand-in = surrogate (pseudo-derivative): a smooth slope used in place of the spike's true, non-differentiable slope. A learned predictor of missing feedback = synthetic gradients.*
-> *Biological prediction (optional): the paper predicts the length of a neuron's firing-history effect is correlated with how long its synapse's trace lasts, and offers this as experimentally testable—not yet validated. Just setting different model timescales would not test this claim.*
+> **Presenter notes (not spoken) — Only if asked:**
+>
+> - **"Later effects through other neurons" (route ii):** when neuron j spikes, it changes other neurons' later activity, which changes later error. The online learning signal skips this indirect future feedback; the eligibility trace still keeps each neuron's own past, so delayed learning still works.
+>   - *Concrete example:* adding extra hidden layers made symmetric e-prop fail while BPTT still worked.
+> - **Memory cost (O(n²)):** n = number of neurons; a dense network has ~n² connections, each needing its own trace. More generally it scales with the connection count S, so sparse networks cost less (O(S)).
+> - **Hand-chosen stand-in = surrogate (pseudo-derivative):** a smooth slope used in place of the spike's true, non-differentiable slope.
+> - **Learned predictor of missing feedback = synthetic gradients.**
+> - **Biological prediction:** the paper predicts a neuron's firing-history length is *correlated* with how long its synapse's trace lasts, and calls it experimentally testable—not yet validated. Just setting different model timescales would not test this.
 
 
 ---
