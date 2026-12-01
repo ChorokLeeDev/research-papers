@@ -3,17 +3,21 @@
   "source_directory": "projects/ds644-crypto-volatility/deliverables/2026-12-08_a4-panels-a0",
   "note": "copied snapshot; source-of-truth is the course repo (analysis/ frozen, unchanged)",
   "files_sha256": {
-    "panels.pdf": "0c33c797ea485bf76ef9bc850d5e3fc5b1536c3f7d6038d8d3b4f873a4dc0575",
-    "panels.pptx": "cb5a4184ea71b06f134dadc016297e5541ae67a196047032af5ab8cdae9a609d",
-    "slides.tex": "0f1d7fece4390c2af7a30eeb33e328028ebe7e50549658fef5985f8560cc8759",
-    "slides.pdf": "76a7860962c8bc203d7a6174b93c7b408ae96ffce9a30a50671e1d4e0881fe1f",
-    "a0_preview.png": "07db89f17b3e2e8bdc85b2174bb4e6a144c82281c6a5abe4ad9b14285574e470",
+    "panels.pdf": "68323f4fd1d5b247e322cee9fb0ab8d52fc5bc1dee44754945f2c4829322c93a",
+    "panels.pptx": "37ef33e58ceea189c20e235ca2a2769bdc453f86fb8ba8642bf10ab90625c2c8",
+    "slides.tex": "c894d355a4f7ae8012fa5834c5b605abc75c4cf39c77e672cb7e8e87bfbd6236",
+    "slides.pdf": "f8394bf94e61d0e9104b1f0a0e02b928782254f5d989ab417d926a16ff926585",
+    "a0_preview.png": "7a4fbf1c6989ee1a4305de5f9646bd76f0ba9615957a134fa293affcd858d285",
     "poster_text.md": "edde2e85d27a03c5e99decfbfb0da4bc217cd1a3a141a620852eab84195a184d",
-    "speaking-notes.md": "06e97700694b3cc1713d30d5e8c556184ce648289d8ecb4113d9516cfd7fb837",
+    "speaking-notes.md": "a7adc6c884d6dec03b3aa14955cded73e6477b348b163c494e39a27f4fcffe90",
     "print_and_mount.md": "8309c28d44037a031b4e4743348eaeb7e756d8a32ce824884466af85e5ff51d7",
     "source_audit.json": "db985b4073e85d1f22a4adf83b4dccf7ec1bff1237633ee1cfae868808d357f9",
-    "figures/fig1_first_stage.pdf": "3eb86eaa757f5ee830b1fbd9663cd78f1a3c42fd9665ac55df90667594d52330",
-    "figures/fig2_methods.pdf": "631649d6979bc9376caac6a790f5fcf60d216c4453b301ab9745f889c3f92db8",
-    "figures/fig4_did_trends.pdf": "90425993f4d542851055e85b758a05aa7e1e344dce1a841f9fb687aec732212d"
+    "figures/fig1_first_stage.pdf": "b2ed0bed0e4c052d70b2a880dde8200fbf72fc34b38b559b7dbf34062dd3ee4f",
+    "figures/fig2_methods.pdf": "cda0b2df69685dfaf3c51c1a135c763f6e646d7b9a71e9ce83e94c42a7dbc902",
+    "figures/fig4_did_trends.pdf": "7790bf870c8b7ca2a5312def0d425a8c8397b2ffdf5823ceca9e860b60a3c623",
+    "figures/schema_persistence.pdf": "30306adbe1fe525ca91c21aaee33c9eb44e241a172d8f3c94e86912ce683dc24",
+    "figures/schema_instrument.pdf": "7bf3b93413b07aaae925b81d994f9e242a44f29231968d6fe03c310a13377231",
+    "figures/schema_bigmove.pdf": "b0fbefb44234d0eca3a3871c2cce1d50b02187248b13190805aeb62312c996d2",
+    "figures/schema_did.pdf": "fcdc9f64276b5bdb873baa334bfbba6d7a2c284fd0ca7e127d6e76a391aa40f1"
   }
 }

@@ -18,16 +18,26 @@
 \newcommand{\key}[1]{\textcolor{LeeRed}{\textbf{#1}}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
+\usepackage{setspace}
+\usepackage{calc}
 
-% body text enlarged for A0 viewing distance (panels are mounted, read from afar)
-\newcommand{\panelbody}[1]{{\fontsize{18}{24}\selectfont #1}}
-\newcommand{\panelsmall}{\fontsize{15}{20}\selectfont}
-\newcommand{\bridge}[1]{\par\vfill{\fontsize{16}{20}\selectfont\color{accent}\itshape $\rightarrow$\ #1}}
+% Geometry of one panel (A4 landscape, 14mm margins): usable area ~269 x 182 mm.
+% Fixed vertical rhythm so every panel reads the same: header band, then the
+% body vertically centred in the middle band, then the bridge pinned near the
+% bottom. Body text is held to a comfortable measure (not edge-to-edge).
+\newlength{\bodyH}\setlength{\bodyH}{150mm}   % middle band height (fills the page)
+\newcommand{\panelbody}[1]{{\fontsize{19}{28}\selectfont\setstretch{1.15} #1}}
+\newcommand{\panelsmall}{\fontsize{15}{22}\selectfont}
 \newcommand{\panel}[3]{%
-  \hfill{\bfseries\Large\textcolor{accent!60}{#1/13}}\par\vspace{-0.6em}
-  {\fontsize{36}{40}\selectfont\bfseries\color{accent} #2}\par
-  \vspace{2.5mm}{\color{accent!35}\hrule height 3pt}\vspace{7mm}\par
-  \panelbody{#3}\clearpage}
+  % header band: page number top-right, title below it (never overlap)
+  \hfill{\bfseries\Large\textcolor{accent!60}{#1/13}}\par\vspace{1mm}
+  {\fontsize{32}{38}\selectfont\bfseries\color{accent} #2}\par
+  \vspace{3mm}{\color{accent!35}\hrule height 3pt}\vspace{6mm}\par
+  % body: top-anchored in a fixed band below the header (never rides into it)
+  \begin{minipage}[t][\bodyH][t]{\linewidth}\panelbody{#3}\end{minipage}%
+  \clearpage}
+% bridge: used at the end of a body, sits just under the content (uniform gap)
+\newcommand{\bridge}[1]{\par\vspace{7mm}{\fontsize{16}{20}\selectfont\color{accent}\itshape $\rightarrow$\ #1}}
 
 \begin{document}
 
@@ -43,7 +53,7 @@
 \end{center}\clearpage
 
 % 2 — Q&A
-\panel{2}{Research Question \& Answer}{
+\panel{2}{The answer up front: $\beta \approx 0.71$}{
 {\color{accent}\bfseries Research question}\par\vspace{1mm}
 Does a coin's own return volatility today raise its volatility tomorrow, once we try to handle
 endogeneity (common drivers + measurement error)?\par\vspace{5mm}
@@ -56,7 +66,7 @@ lead-instrument result (1.46 > 0.71) raises exclusion concerns; the causal readi
 \bridge{First, what the data and the regression actually are.}}
 
 % 3 — DATA & SETUP
-\panel{3}{Data \& Setup}{
+\panel{3}{What we measure, and on what data}{
 \key{One observation = one coin on one day.} 10 major coins, daily, 2020-01-01 to 2025-10-29,
 N = 20{,}961 coin-days (unbalanced --- Solana lists later).\par\vspace{4mm}
 \textbf{Two distinct data feeds:} (1) daily close-to-close returns from Binance daily candles;
@@ -65,11 +75,12 @@ not supply the intraday moves RV needs.\par\vspace{4mm}
 \textbf{Realized variance (RV):} how much a coin bounced that day --- each day's 5-min returns squared
 and summed. Bigger = wilder day.\par\vspace{4mm}
 \textbf{The regression:} next-day log RV ($y$) on today's own log RV ($x$), with coin FE + day FE.
-Everything else is about trusting that one coefficient $\beta$.
+Everything else is about trusting that one coefficient $\beta$.\par\vspace{5mm}
+\begin{center}\includegraphics[width=0.74\linewidth]{figures/schema_persistence.png}\end{center}
 \bridge{A plain regression of $y$ on $x$ can mislead the causal interpretation --- two reasons.}}
 
 % 4 — Why OLS fails
-\panel{4}{Why a Naive Regression Fails}{
+\panel{4}{Why the obvious regression isn't causal}{
 Regressing tomorrow's volatility on today's can be \textbf{biased} for its causal reading:\par\vspace{3mm}
 \textbf{1. \key{Common drivers}} --- persistent market-wide forces move today's and tomorrow's
 volatility together (potential confounding).\par\vspace{2mm}
@@ -80,22 +91,19 @@ unrelated to the error --- an instrument.
 \bridge{The rest of the market supplies that variation.}}
 
 % 5 — Instrument
-\panel{5}{A Candidate Leave-One-Out Instrument}{
+\panel{5}{Borrow the rest of the market as an instrument}{
 \textbf{The idea:} on a turbulent day the whole market is turbulent, so the other coins' average
 volatility pushes my coin's volatility today (relevance). The exclusion \emph{hope}: the rest of the
-market reaches my coin's tomorrow only through my coin's today.\par\vspace{4mm}
-Instrument = log of the plain average \textbf{raw} RV of the other coins that day:\par\vspace{2mm}
-\[ z_{it} = \log\!\Big[\tfrac{1}{n_t-1}\textstyle\sum_{j\neq i} RV_{jt}\Big]
-   \qquad y_{it} = \beta x_{it} + \alpha_i + \delta_t + \varepsilon_{it} \]
-\vspace{0.5mm}
-{\fontsize{13}{17}\selectfont\color{gray!55} $n_t$ = number of coins with data that day (varies;
-unbalanced panel).}\par\vspace{2mm}
-{\panelsmall\key{Not a Bartik / shift-share design} (no heterogeneous exposure weights) --- a
-mechanically-constructed market average, taken as a candidate instrument.}
+market reaches my coin's tomorrow only through my coin's today.\par\vspace{3mm}
+\begin{center}\includegraphics[width=0.82\linewidth]{figures/schema_instrument.png}\end{center}
+\vspace{1mm}
+{\panelsmall $z_{it} = \log\!\big[\tfrac{1}{n_t-1}\sum_{j\neq i} RV_{jt}\big]$ ($n_t$ = coins with data
+that day). \key{Not a Bartik / shift-share design} (no exposure weights) --- a mechanically-constructed
+market average, taken as a candidate instrument.}
 \bridge{Is the candidate actually relevant? The first stage.}}
 
 % 6 — First stage
-\panel{6}{First Stage --- Relevance}{
+\panel{6}{The instrument is strong (even if negative)}{
 \begin{center}\includegraphics[width=0.52\linewidth]{figures/fig1_first_stage.pdf}\end{center}
 \vspace{2mm}
 {\panelsmall\key{Don't be thrown by the minus sign.} A strong instrument only needs to move $x$
@@ -106,38 +114,46 @@ concern, not a proved collapse.}
 \bridge{Feed it through 2SLS $\rightarrow$ the headline estimate.}}
 
 % 7 — Headline figure
-\panel{7}{Headline --- Persistence Across Methods}{
+\panel{7}{So the persistence estimate is $\beta \approx 0.71$}{
 \begin{center}\includegraphics[width=0.52\linewidth]{figures/fig2_methods.pdf}\end{center}
 \vspace{2mm}
 \textbf{2SLS $\beta \approx 0.708$ (SE 0.010); FE $\approx 0.705$; OLS $\approx 0.705$ --- stable.}
 $\beta$ is a persistence coefficient, not a demonstrated causal effect.
 \bridge{The same result as a numeric table.}}
 
-% 8 — TABLE 1
-\panel{8}{Table 1 --- Persistence Estimates}{
-\textit{Dependent variable: next-day log realized variance}\par\vspace{4mm}
+% 8 — TABLE 1 (traditional regression table: specs in columns, SE in parentheses)
+\panel{8}{Table 1 — The same result, in one table}{
+\textit{Dependent variable: next-day log realized variance. Clustered SE (by coin) in parentheses.}
+\par\vspace{5mm}
 {\panelsmall
-\begin{tabular}{@{}l r r r l@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l c c c c c@{}}
 \toprule
-Method & $\beta$ & Clustered SE & $N$ & Diagnostic \\
+ & (1) & (2) & (3) & (4) & (5) \\
+ & OLS/FE & Two-way FE & 2SLS & WLS$^\ast$ & Over-ID \\
 \midrule
-OLS on FE residuals          & 0.7052 & 0.0100 & 20{,}961 & reproduces within-FE $\beta$ \\
-Two-way FE (coin, day)       & 0.7052 & ---    & 20{,}961 & --- \\
-2SLS (leave-one-out IV)      & 0.7078 & 0.0100 & 20{,}961 & first-stage $F=80.0$ ($\pi=-4.65$) \\
-WLS (inverse-RV, sensitivity)& 0.6818 & 0.0211 & 20{,}961 & --- \\
-Over-ID (split instrument)   & 0.7095 & ---    & 20{,}951 & Sargan $p=0.357$ \\
+Own log RV ($\beta$) & 0.7052 & 0.7052 & 0.7078 & 0.6818 & 0.7095 \\
+                     & (0.0100) & --- & (0.0100) & (0.0211) & --- \\
+\addlinespace
+Coin FE              & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Day FE               & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+Instrument           & --- & --- & leave-one-out & --- & split \\
+\midrule
+$N$                  & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}951 \\
+First-stage $F$      & --- & --- & 80.0 & --- & --- \\
+Sargan $p$           & --- & --- & --- & --- & 0.357 \\
 \bottomrule
-\end{tabular}}\par\vspace{5mm}
-{\fontsize{13}{17}\selectfont\color{gray!55} ``OLS on FE residuals'' is run on the two-way
-within-transformed data, so it reproduces the within-FE $\beta$. SEs clustered by coin ($\sim$10
-clusters $\rightarrow$ approximate). FE and over-ID SEs are not in the frozen set, shown ``---'' not
-invented. The over-ID split instruments average LOG RV within cap groups (not the primary
-log-of-mean-raw-RV construction), on the smaller lead-available sample ($N=20{,}951$). Sargan is
-classical (not cluster-robust); non-rejection $\neq$ exclusion validation.}
+\end{tabular}}\par\vspace{4mm}
+{\fontsize{12}{16}\selectfont\color{gray!55} (1) is OLS on the two-way within-transformed data, so it
+reproduces the within-FE $\beta$. $^\ast$WLS: weighting applied after unweighted FE demeaning --- not
+an exact weighted FE fit. FE and over-ID SEs are not in the frozen set (``---''). The over-ID
+split instruments average LOG RV within cap groups (not the primary log-of-mean-raw-RV construction),
+on the smaller lead-available sample. $\sim$10 coin clusters $\Rightarrow$ approximate inference;
+classical Sargan non-rejection $\neq$ exclusion validation.}
 \bridge{Does the persistence estimate hold up under alternative treatments?}}
 
 % 9 — Stress test 1 WLS
-\panel{9}{Stress Test 1 --- Weighting (WLS)}{
+\panel{9}{Does it survive reweighting? (WLS)}{
 Does inverse-RV weighting (down-weighting the noisiest days) change the answer?\par\vspace{4mm}
 {\Large\key{WLS $\beta \approx 0.682$ (SE 0.021) vs OLS $\beta \approx 0.705$ (SE 0.010).}}\par
 \vspace{3mm} The point estimate barely moves; the SE roughly doubles (ratio $\approx 2.10$).\par\vspace{4mm}
@@ -146,11 +162,11 @@ efficiency.}
 \bridge{Stress test 2: ask the question as a probability.}}
 
 % 10 — Stress test 2 discrete choice + table 2
-\panel{10}{Stress Test 2 --- Big-Move Probability}{
+\panel{10}{Does it hold as a probability? (choice)}{
 \textbf{Same persistence story, asked differently:} does high volatility today raise the chance of a
-large move tomorrow? A ``big-move day'' = tomorrow's $|r|$ in that coin's largest 10\% of
-absolute-return magnitudes (threshold from each coin's full OHLCV return history, before panel
-filtering $\rightarrow$ in-sample).\par\vspace{4mm}
+large move tomorrow?\par\vspace{3mm}
+\begin{center}\includegraphics[width=0.72\linewidth]{figures/schema_bigmove.png}\end{center}
+\vspace{2mm}
 {\panelsmall
 \begin{tabular}{@{}l r l r@{}}
 \toprule
@@ -159,24 +175,27 @@ Model & $x$-coef & Other statistics & $N$ \\
 Probit (incl.\ market control) & 0.3914 & base 0.099 $\cdot$ AME 0.0615 /log-RV unit & 20{,}961 \\
 Logit (incl.\ market control)  & 0.7364 & --- & 20{,}961 \\
 \bottomrule
-\end{tabular}}\par\vspace{4mm}
+\end{tabular}}\par\vspace{3mm}
 {\panelsmall\textbf{Plain probit / logit (not IV-probit). AME $\approx 6.15$ pp per log-RV unit is an
-average LOCAL slope} --- not a finite $+1$-unit jump and not an identified causal effect.}
+average LOCAL association} --- not a finite $+1$-unit jump and not an identified causal effect.
+Threshold from each coin's full return history (in-sample).}
 \bridge{Separately, a different question: do event studies move RV?}}
 
 % 11 — DiD figure (separate event-based comparison)
-\panel{11}{A Separate Check --- Event Studies (DiD)}{
-\begin{center}\includegraphics[width=0.52\linewidth]{figures/fig4_did_trends.pdf}\end{center}
-\vspace{2mm}
-{\panelsmall\textbf{A separate event-based comparison on the same volatility measure:}
-treated$-$control gap in log RV around two shocks. Figure window $\pm$60 calendar days; DiD estimates
-use $\pm$90 calendar days. Group dummy + day dummies, no coin dummies.
-\textbf{ETF event treated = BTC, ETH only} (only Bitcoin ETFs approved 2024-01-10; ETH is treated by
-construction, not ETF-eligible then).}
+\panel{11}{A separate lens: event studies (DiD)}{
+\begin{center}\includegraphics[width=0.78\linewidth]{figures/schema_did.png}\end{center}
+\vspace{4mm}
+{\panelsmall\textbf{A separate event-based comparison} on the same volatility measure: it asks whether
+an event shifted treated coins' RV relative to a comparison group --- it does \emph{not} validate the
+persistence $\beta$. \textbf{ETF event treated = BTC, ETH only} (only Bitcoin ETFs approved
+2024-01-10; ETH is treated by construction, not ETF-eligible then). Group dummy + day dummies, no coin
+dummies.}
 \bridge{What the two events actually show.}}
 
 % 12 — DiD numbers + table
-\panel{12}{DiD --- When It Is and Isn't Credible}{
+\panel{12}{Where DiD is --- and isn't --- credible}{
+\begin{center}\includegraphics[width=0.48\linewidth]{figures/fig4_did_trends.pdf}\end{center}
+\vspace{2mm}
 {\panelsmall
 \begin{tabular}{@{}l r r r r@{}}
 \toprule
@@ -185,16 +204,15 @@ Event & DiD & $t$ & $N$ & Pre-trend slope \\
 Spot-ETF (2024-01-10) & $+0.2081$ & $1.60$   & 1{,}810 & $-0.0019$ \\
 China ban (2021-05-21)& $-0.0145$ & $-0.072$ & 1{,}770 & $+0.0053$ \\
 \bottomrule
-\end{tabular}}\par\vspace{5mm}
-\key{Pre-trend slopes are DESCRIPTIVE} (log-RV units per calendar day), compared against an arbitrary
-0.005 cutoff --- not statistical tests.\par\vspace{3mm}
-{\panelsmall We do not claim either event ``passes parallel trends'': a market-wide shock has no clean
-control group. The ETF effect is positive but imprecise ($t=1.60$); the China-ban effect is
-essentially zero.}
+\end{tabular}}\par\vspace{3mm}
+{\panelsmall\key{Pre-trend slopes are DESCRIPTIVE} (log-RV units per calendar day) vs an arbitrary
+0.005 cutoff --- not statistical tests. We do not claim either event ``passes parallel trends'': a
+market-wide shock has no clean control group. The ETF effect is positive but imprecise ($t=1.60$); the
+China-ban effect is essentially zero.}
 \bridge{What we can and cannot conclude.}}
 
 % 13 — Limitations & provenance
-\panel{13}{Honest Limitations \& Provenance}{
+\panel{13}{What we can and cannot claim}{
 {\panelsmall\key{Exclusion concerns, not proven invalidity:} the lead-instrument result
 ($\beta \approx 1.46 >$ contemporaneous 0.71) raises exclusion concerns; causal interpretation remains
 unverified. Split-instrument $\beta \approx 0.710$, Sargan $p \approx 0.357$ --- non-rejection is NOT
