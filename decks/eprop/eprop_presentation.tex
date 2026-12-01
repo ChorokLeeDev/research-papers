@@ -189,8 +189,8 @@
   \end{center}
   \vspace{-0.2em}
   {\footnotesize\itshape You pick one scheme for $B_{jk}$: \signal{Symmetric} matches the
-  output weights (needs weight sharing); \signal{Random/Adaptive} avoid it. \textbf{On TIMIT}
-  the three performed similarly.}
+  output weights (needs weight sharing); \signal{Random/Adaptive} avoid it --- more
+  biologically plausible.}
 \end{frame}
 
 % ---------------------------------------------------------------- Slide 5
@@ -226,7 +226,8 @@
   \vspace{-0.5em}
   \begin{columns}[T]
   \begin{column}{0.49\textwidth}
-  \key{1. TIMIT phonemes} {\scriptsize(supervised; \emph{symmetric} e-prop --- random/adaptive similar, Suppl.~Fig.~2)}
+  \key{1. Speech recognition} {\scriptsize(TIMIT: labeled English speech recordings;
+  \emph{symmetric} e-prop --- random/adaptive similar here, Suppl.~Fig.~2)}
   \begin{itemize}\scriptsize
     \item Framewise (\textbf{800} neurons): global 52\% $\to$ \hi{e-prop 34.6\%} $\to$ BPTT 32.9\%
     \item Sequence (\textbf{2400} neurons): global 60\% $\to$ \hi{e-prop 26.4\%} $\to$ BPTT 24.7\%
@@ -238,7 +239,7 @@
     {\scriptsize Fig.~2c: framewise (800) \& sequence (2400) error.}
   \end{column}
   \end{columns}
-  \vspace{-0.1em}
+  \vspace{-0.5em}
   \key{2. Hard temporal credit assignment} (Fig.~3, rodent task)
   \begin{itemize}\small
     \item Cues in first 1050\,ms; loss non-zero only after 2100\,ms (supervised in last 150\,ms;
@@ -250,7 +251,7 @@
   \begin{itemize}\small
     \item \textbf{Pong}: A3C-LSTM-level, \est{online single agent}. \textbf{Fishing Derby}: matches LSTM reference.
   \end{itemize}
-  \vspace{-0.2em}
+  \vspace{-0.4em}
   \begin{center}\footnotesize
   {\color{LeeRed}$\Rightarrow$} BPTT-level, online + local + biological (framewise TIMIT $<$12\,Hz --- sparse).
   \end{center}

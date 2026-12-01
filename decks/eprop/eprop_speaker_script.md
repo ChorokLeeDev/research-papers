@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~975 spoken words ≈ 6:30 (150 wpm) to 7:48 (125 wpm); ~7:13 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, the easiest trims are the Slide 2 BPTT recap and the Slide 7 benchmark numbers. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~985 spoken words ≈ 6:35 (150 wpm) to 7:53 (125 wpm); ~7:19 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, the easiest trims are the Slide 7 benchmark numbers or the Slide 8 future-work list. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -17,7 +17,7 @@ Pace estimate: ~975 spoken words ≈ 6:30 (150 wpm) to 7:48 (125 wpm); ~7:13 at 
 
 Normally we train recurrent networks with Backpropagation Through Time, or BPTT: run forward, save every step, then send error signals backward through time.
 
-But the brain can't do that—it can't store every past state or run time backward—and it's too costly on neuromorphic chips like Loihi or SpiNNaker. So the goal is an online, local learning rule that still gets close to BPTT."
+But the brain can't do that, and it's too costly on neuromorphic chips like Loihi or SpiNNaker. So the goal is an online, local rule that still gets close to BPTT."
 
 ## Slide 3: Related works & challenge (~50 sec)
 
@@ -47,7 +47,7 @@ Putting it together: the trace remembers a synapse's earlier influence, the lear
 
 First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
-Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. On TIMIT the three performed similarly—the main difference is biological plausibility, since Symmetric needs weight sharing and the other two avoid it."
+Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. The main difference is biological plausibility—Symmetric needs weight sharing, while Random and Adaptive avoid it."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
@@ -59,7 +59,7 @@ The authors pair e-prop with an actor-critic setup, so one spiking network learn
 
 "Three tasks. e-prop runs fully online, yet stays close to the stronger offline methods.
 
-First, TIMIT speech: compared with a global-feedback baseline at 52% framewise error, symmetric e-prop cuts it to 34.6%—close to BPTT's 32.9%—and reaches 26.4% versus 24.7% on sequence recognition, with neurons firing sparsely, below 12 Hz on the framewise task.
+First, speech recognition. The authors use TIMIT, a dataset of recorded English sentences labeled with their speech sounds. Compared with a global-feedback baseline at 52% framewise error, symmetric e-prop cuts it to 34.6%—close to BPTT's 32.9%—and reaches 26.4% versus 24.7% on sequence recognition (random and adaptive e-prop do about as well here). Neurons fire sparsely, below 12 Hz on the framewise task.
 
 Second, a cue-accumulation memory task: cues arrive during the first second, and the network only gets its teaching feedback just after two seconds from the start. Networks with adaptive (ALIF) neurons solve it; the all-LIF version fails even with BPTT.
 
