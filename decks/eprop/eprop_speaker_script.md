@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1085 spoken words ≈ 7:13 (150 wpm) to 8:41 (125 wpm); ~8:01 at a normal 135 wpm. This is now slightly over the 7-minute slot even at a fast pace—with the added synapse/neuron basics (Slide 2) and the role table (Slide 3), the easiest further trims are the Slide 2 or Slide 3 prose, keeping the verified numbers and comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1070 spoken words ≈ 7:08 (150 wpm) to 8:33 (125 wpm); ~7:55 at a normal 135 wpm. Slightly over the 7-minute slot even brisk, because of the added Slide 2 basics and Slide 3 role table; trim Slide 2/3 prose further only if you need to fit exactly. Finish Slide 4 by the 2:30 mark.
 
 ---
 
@@ -13,17 +13,15 @@ Pace estimate: ~1085 spoken words ≈ 7:13 (150 wpm) to 8:41 (125 wpm); ~8:01 at
 
 ## Slide 2: Background — why this work? (~45 sec)
 
-"Quick basics first. A synapse is the connection between two neurons, and its weight sets how strongly one affects the other. Each neuron adds up its weighted inputs and fires a spike when its voltage reaches a threshold—so it's a small local unit, not a central decision-maker.
+"Quick basics first. A synapse is the connection between two neurons, and its weight sets how strongly one affects the other. Each neuron adds up its weighted inputs and fires a spike when its voltage hits a threshold—a small local unit, not a central decision-maker.
 
-So the question is: how can the brain, and brain-like chips, learn inside recurrent spiking networks? Normally we use Backpropagation Through Time, or BPTT: run forward, save every step, then send errors backward through time.
-
-But the brain can't do that, and it's too costly on neuromorphic chips like Loihi or SpiNNaker. So the goal is an online, local rule that still gets close to BPTT."
+So, how can the brain and brain-like chips learn inside recurrent spiking networks? Normally we use Backpropagation Through Time, BPTT: run forward, save every step, then send errors backward through time. But the brain can't do that, and it's costly on chips like Loihi or SpiNNaker—so the goal is an online, local rule that still gets close to BPTT."
 
 ## Slide 3: Related works & challenge (~50 sec)
 
-"The authors borrow two ideas from neuroscience—this table shows who does what. A synapse only knows its own input and its neuron's state, so it records its own influence as a local trace, e. A neuron sees the feedback from the output error, so it makes a learning signal, L, shared by its input synapses. The trace builds up on its own; the learning signal later multiplies it. In reinforcement learning there's also a global reward signal, δ—that's in Methods 3.
+"The authors borrow two ideas from neuroscience—this table shows who does what. For its trace, a synapse uses just its own input and its neuron's state, recording its own influence as a local trace, e. A neuron sees the feedback from the output error and turns it into a learning signal, L, shared by its input synapses. The trace builds up on its own; the learning signal later multiplies it. In RL there's also a global reward-error signal, δ—that's in Methods 3.
 
-Before this paper, every method missed a piece. BPTT isn't biological. FORCE needs each synapse to know every other synapse. Exact RTRL uses far too much memory. Feedback Alignment was only for feedforward nets. Nobody had combined online, local, brain-like learning with BPTT-level accuracy—and reinforcement learning too."
+Before this paper, every method missed a piece: BPTT isn't biological, FORCE needs every other synapse's value, RTRL costs too much memory, and Feedback Alignment was feedforward-only. Nobody had it all—online, local, brain-like, BPTT-level, and into reinforcement learning."
 
 ## Slide 4: Methods 1 — re-factorizing the gradient (~60 sec)
 

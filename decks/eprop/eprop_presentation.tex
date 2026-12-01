@@ -113,7 +113,7 @@
   \rubric{1 slide, 10\%}
   \key{A. Two puzzle pieces from neuroscience --- who records what}
   \begin{center}\footnotesize
-  \renewcommand{\arraystretch}{1.2}
+  \renewcommand{\arraystretch}{1.1}
   \begin{tabular}{@{}p{0.14\textwidth}p{0.36\textwidth}p{0.42\textwidth}@{}}
     \toprule
     \textbf{Who} & \textbf{Information it has} & \textbf{Learning role} \\
@@ -124,9 +124,8 @@
   \end{tabular}
   \end{center}
   {\footnotesize $e$ builds up on its own; $L$ later multiplies it. (In RL a separate global
-  reward signal $\delta$ is added --- Methods 3.)}
-  \vspace{0.3em}
-  \vspace{0.4em}
+  reward-error signal $\delta$ is added --- Methods 3.)\par}
+  \vspace{0.1em}
   \key{B. Prior approaches and their limits}
   \begin{itemize}
     \item \textbf{BPTT} --- best performance, biologically implausible.
@@ -134,7 +133,7 @@
     \item \textbf{RTRL} --- online; exact $\mathcal{O}(n^4)$, with cheaper $\mathcal{O}(n^3)$/$\mathcal{O}(n^2)$ approximations.
     \item \textbf{Broadcast / Feedback Alignment} --- developed for feedforward nets; trails backprop on hard image classification.
   \end{itemize}
-  \vspace{0.4em}
+  \vspace{0.2em}
   \begin{center}
   {\color{LeeRed}\bfseries Challenge:} online + local + biological + BPTT-level + into RL
   --- {\itshape nobody had done all at once.}
