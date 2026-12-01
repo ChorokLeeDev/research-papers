@@ -35,9 +35,11 @@ Before this paper, every method missed a piece. BPTT isn't biological. FORCE nee
 
 The second factor, in **blue**, is the eligibility trace e_ji^t. Think of it as each synapse's own receipt of its past work: a local record of how it has been influencing the neuron. Because it only looks at the past, each neuron builds it up forward in time, locally—this part is exact, no backward pass.
 
-The first factor, in **green**, is the learning signal L_j^t: neuron-specific feedback on how neuron j's activity relates to the error. Ideally that's the full effect of a spike on the total error—but that includes future, indirect effects, which BPTT only gets by going backward in time (Figure 1c, top). e-prop can't do that online, so it approximates: it broadcasts the error available right now back to each neuron through feedback weights (Figure 1d, bottom). It keeps the current error but drops the future part—the one approximation in e-prop.
+The first factor, in **green**, is the learning signal L_j^t: neuron-specific feedback on how neuron j's activity relates to the error. Ideally that's the full effect of a spike on the total error—but that includes future, indirect effects, which BPTT only gets by going backward in time (Figure 1c, top). e-prop can't do that online, so it approximates: it broadcasts the error available right now back to each neuron through feedback weights (Figure 1d, bottom). It keeps the current error but drops future effects routed through other neurons—the one approximation in e-prop.
 
 Putting it together: the trace remembers a synapse's earlier influence, the learning signal tells neuron j how its activity relates to the error, and multiplying the two tells each synapse how to change. The next slide shows the concrete broadcast mechanism and its variants."
+
+> *Presenter note (not spoken): spikes are non-differentiable, so the trace uses a smooth pseudo-derivative as a stand-in for the spike's slope. Mention only if asked.*
 
 ## Slide 5: Methods 2 — trace & learning signal (~55 sec)
 
