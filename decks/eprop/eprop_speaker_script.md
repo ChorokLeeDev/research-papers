@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~985 spoken words ≈ 6:35 (150 wpm) to 7:53 (125 wpm); ~7:19 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, the easiest trims are the Slide 7 benchmark numbers or the Slide 8 future-work list. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1000 spoken words ≈ 6:40 (150 wpm) to 8:00 (125 wpm); ~7:24 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, the easiest trim is the Slide 7 benchmark numbers (drop the global-baseline figures, keep e-prop vs BPTT). Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -57,7 +57,7 @@ Second, the learning signal L_j^t is that broadcast: send the current output err
 
 "So far, we built the learning signal from the gap between an output and its target. But rewards don't give us a correct output to compare against. Reward-based e-prop handles that case.
 
-The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—like dopamine—gate the update. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise—so one agent learns stably, with no replay buffer."
+The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—the gap between the predicted and the actual value, acting like dopamine—gate the update. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise. Together with a schedule that starts on short episodes and grows them, one agent learns stably—no replay buffer, no parallel agents."
 
 ## Slide 7: Summary of key results (~55 sec)
 
@@ -75,7 +75,7 @@ Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the 
 
 First, e-prop is still an approximation: it drops how a spike indirectly affects future errors through other recurrent neurons. In a harder test with extra hidden layers, symmetric e-prop failed while BPTT still worked. The symmetric version also needs weight transport (copying the output weights), per-synapse traces cost O(n^2) memory, and its biological prediction about trace timescales isn't tested yet.
 
-For future work, four ideas: test synthetic gradients to recover those dropped paths; replace the simple triangular spike derivative with a learnable one; run real energy benchmarks on Loihi or SpiNNaker; and give different neuron groups different memory timescales for short and long delays.
+For future work, four ideas: recover the dropped paths with synthetic gradients; make the spike derivative learnable; run real energy benchmarks on Loihi or SpiNNaker; and give different neuron groups different memory timescales.
 
 Thank you—happy to take questions!"
 
