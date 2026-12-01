@@ -1,0 +1,86 @@
+{
+  "panel_sha256": "f5a81ec0e0f79522c41d1e6775ad273901a9cd8735b1d5b297ca898e8762f0ca",
+  "N": 20961,
+  "coins": [
+    "ADA",
+    "BCH",
+    "BNB",
+    "BTC",
+    "DOGE",
+    "ETH",
+    "LINK",
+    "LTC",
+    "SOL",
+    "XRP"
+  ],
+  "date_min": "2020-01-01",
+  "date_max": "2025-10-29",
+  "instrument": "z_it = log[(1/(n_t-1)) * sum_{j!=i} RV_jt]  (log of mean RAW RV of other coins; n_t varies)",
+  "NOT": "not mean(log RV); not a Bartik/shift-share design (no heterogeneous exposure weights)",
+  "x": "x_it = log RV_it (endogenous own volatility)",
+  "RV_definition": "daily 5-minute realized variance = sum of squared 5-min log returns",
+  "data_inputs": {
+    "daily_ohlcv": "{coin}_ohlcv_daily.csv (Binance daily klines: close, volume) -> daily returns r_t = ln(close_t/close_{t-1})",
+    "intraday_rv": "{coin}USDT_rv5m_daily.csv (separately imported 5-min realized variance; daily candles do NOT supply intraday returns)"
+  },
+  "data_window": "10 coins; 2020-01-01..2025-10-29",
+  "large_move_threshold": "y_bigmove = 1{ |r_next| > per-coin top-decile |r| } (per-coin 90th percentile of |return|)",
+  "first_stage": {
+    "pi": -4.6525,
+    "F": 80.0,
+    "sign": "NEGATIVE within relation"
+  },
+  "beta_2sls": 0.7078,
+  "beta_2sls_se": 0.01,
+  "beta_fe": 0.7052,
+  "beta_ols": 0.7052,
+  "ols_se": 0.01,
+  "wls_beta": 0.6818,
+  "wls_se": 0.0211,
+  "wls_se_ratio": 2.103,
+  "choice": {
+    "base_rate": 0.0992,
+    "probit_x": 0.3914,
+    "logit_x": 0.7364,
+    "probit_AME_x": 0.0615,
+    "meaning": "average local derivative per log-RV unit; in-sample; included market control, not IV-probit"
+  },
+  "did": {
+    "figure_window_calendar_days": 60,
+    "estimate_window_calendar_days": 90,
+    "pretrend_slope_units": "log-RV units per calendar day (run_did.py groups by .dt.days; figure bins weekly only for display)",
+    "spot_etf": {
+      "did": 0.2081,
+      "t": 1.599,
+      "N": 1810,
+      "pretrend_slope": -0.0019,
+      "treated": "BTC, ETH (only BTC ETFs approved 2024-01-10; ETH treated by construction)"
+    },
+    "china_ban": {
+      "did": -0.0145,
+      "t": -0.0717,
+      "N": 1770,
+      "pretrend_slope": 0.00529
+    },
+    "note": "pre-trend slopes are DESCRIPTIVE vs an arbitrary 0.005 cutoff, not tests; do not claim 'passes parallel trends'"
+  },
+  "wls_note": "SE increased in this sensitivity check; does not establish FGLS efficiency",
+  "exclusion": {
+    "placebo_lead_beta": 1.4638,
+    "contemporaneous_beta": 0.7079,
+    "overid_beta": 0.7095,
+    "sargan_p": 0.3575,
+    "note": "lead placebo > contemporaneous RAISES exclusion concerns but does not prove invalidity; causal interpretation remains unverified; Sargan non-rejection is NOT exclusion validation and classical Sargan is not cluster-robust"
+  },
+  "references": [
+    "Andersen & Bollerslev (1998), realized variance",
+    "Goldsmith-Pinkham, Sorkin & Swift (2020), shift-share / leave-one-out IV caveats"
+  ],
+  "lecture9_consulted": {
+    "title": "BTM701-GGS643-DS644 - 9 Discrete Choice Models (Jihee Kim, KAIST)",
+    "read_copy": "Downloads",
+    "downloads_sha256": "679c428a6f1d03c27a7c43a314c6d12fd546b27e5ae54419214288e9f3b4fbf7",
+    "lectures_folder_sha256": "42146abe1e60e6a0e40594e641c2bf0b26b2fdd8c8d4d0c9c574d68e5bace2a3",
+    "support": "page 8 distinguishes a derivative from a finite probability change"
+  }
+}

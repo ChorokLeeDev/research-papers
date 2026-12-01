@@ -1,0 +1,19 @@
+{
+  "source_repo": "ChorokLeeDev/advanced-econometrics-2026",
+  "source_directory": "projects/ds644-crypto-volatility/deliverables/2026-12-08_a4-panels-a0",
+  "note": "copied snapshot; source-of-truth is the course repo (analysis/ frozen, unchanged)",
+  "files_sha256": {
+    "panels.pdf": "c02fa13ae671912344fcace492da82f759e08564535b85b9fd0cbe1a8ca37b50",
+    "panels.pptx": "81854bb6f740e8ee81adbfeae2c80df94d647f6f18eab441c8d543d7b66e13df",
+    "slides.tex": "b8eccfcd23ee1c5ba82299a551e4fc0936f2bc86fb545f918bd5a49af3e9b1ef",
+    "slides.pdf": "79066132a04589648b9703db9c32acae4e1ec22b1c2adeec9f845bc2f68a1c9d",
+    "a0_preview.png": "960bfd8ead208a404e11782b53bd301d1a33ad010b0efb4025f378a3581629c6",
+    "poster_text.md": "ad8f994f0a1c570bc10aec9750f53e6804a5ce8a0af23d958af6083466975ab6",
+    "speaking-notes.md": "5c7f7fd4b8de350b35d6a2a42309d3ecd259e1b72a9c6036b3b5d93903cb593a",
+    "print_and_mount.md": "be2cb0b02fedc492cd004e3a243a8fb4bc21e4e0a289ee852baf3d02c35893f7",
+    "source_audit.json": "057100002759a456322db3ade634550cfe65a39aabae484533351b9f6135cb5a",
+    "figures/fig1_first_stage.pdf": "3eb86eaa757f5ee830b1fbd9663cd78f1a3c42fd9665ac55df90667594d52330",
+    "figures/fig2_methods.pdf": "631649d6979bc9376caac6a790f5fcf60d216c4453b301ab9745f889c3f92db8",
+    "figures/fig4_did_trends.pdf": "90425993f4d542851055e85b758a05aa7e1e344dce1a841f9fb687aec732212d"
+  }
+}
