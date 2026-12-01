@@ -111,12 +111,21 @@
 % ---------------------------------------------------------------- Slide 2
 \begin{frame}{Related works \& challenge}
   \rubric{1 slide, 10\%}
-  \key{A. Two puzzle pieces from neuroscience}
-  \begin{enumerate}
-    \item \textbf{Eligibility traces} --- a presynaptic spike leaves a molecular trace
-      (Ca\textsuperscript{2+}, CaMKII) for \est{100s of ms--seconds}; a later top-down signal triggers plasticity.
-    \item \textbf{Top-down learning signals} --- dopamine etc., sent \est{differently to different populations}.
-  \end{enumerate}
+  \key{A. Two puzzle pieces from neuroscience --- who records what}
+  \begin{center}\footnotesize
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}p{0.14\textwidth}p{0.36\textwidth}p{0.42\textwidth}@{}}
+    \toprule
+    \textbf{Who} & \textbf{Information it has} & \textbf{Learning role} \\
+    \midrule
+    \trace{Synapse} & its input spike $+$ its neuron's state & records its own influence as a \trace{local trace} ($e$) \\
+    \signal{Neuron} & feedback from the output error & a \signal{learning signal} ($L$) its input synapses share \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  {\footnotesize $e$ builds up on its own; $L$ later multiplies it. (In RL a separate global
+  reward signal $\delta$ is added --- Methods 3.)}
+  \vspace{0.3em}
   \vspace{0.4em}
   \key{B. Prior approaches and their limits}
   \begin{itemize}

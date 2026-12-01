@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1055 spoken words ≈ 7:02 (150 wpm) to 8:26 (125 wpm); ~7:49 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1085 spoken words ≈ 7:13 (150 wpm) to 8:41 (125 wpm); ~8:01 at a normal 135 wpm. This is now slightly over the 7-minute slot even at a fast pace—with the added synapse/neuron basics (Slide 2) and the role table (Slide 3), the easiest further trims are the Slide 2 or Slide 3 prose, keeping the verified numbers and comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -21,11 +21,7 @@ But the brain can't do that, and it's too costly on neuromorphic chips like Loih
 
 ## Slide 3: Related works & challenge (~50 sec)
 
-"To solve this, the authors borrow two ideas from neuroscience.
-
-First, eligibility traces: when a neuron fires, it leaves a short molecular memory at the synapse—like calcium—lasting up to a few seconds, until a later signal triggers learning.
-
-Second, top-down learning signals: chemicals like dopamine send different error messages to different groups of neurons.
+"The authors borrow two ideas from neuroscience—this table shows who does what. A synapse only knows its own input and its neuron's state, so it records its own influence as a local trace, e. A neuron sees the feedback from the output error, so it makes a learning signal, L, shared by its input synapses. The trace builds up on its own; the learning signal later multiplies it. In reinforcement learning there's also a global reward signal, δ—that's in Methods 3.
 
 Before this paper, every method missed a piece. BPTT isn't biological. FORCE needs each synapse to know every other synapse. Exact RTRL uses far too much memory. Feedback Alignment was only for feedforward nets. Nobody had combined online, local, brain-like learning with BPTT-level accuracy—and reinforcement learning too."
 
