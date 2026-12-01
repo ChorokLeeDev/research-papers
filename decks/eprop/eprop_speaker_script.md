@@ -49,6 +49,10 @@ First, the eligibility trace depends on the neuron type. For a standard LIF neur
 
 Second, the learning signal L_j^t is that broadcast: send the current output error back to each neuron through feedback weights B_jk. Three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random weights; Adaptive updates them locally. The main difference is biological plausibility—Symmetric needs weight sharing, while Random and Adaptive avoid it."
 
+> *Presenter note (not spoken) — Only if asked, what are LIF and ALIF?*
+> *LIF (Leaky Integrate-and-Fire): adds incoming signals to a voltage that slowly leaks away. When the voltage crosses a fixed threshold, the neuron fires a spike and its voltage drops by a reset amount.*
+> *ALIF (Adaptive LIF): a LIF neuron whose threshold adapts. Each spike raises the threshold, which then slowly decays back—so recent firing makes the neuron harder to fire for a while, giving it a slow memory of its own activity.*
+
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
 "So far, we built the learning signal from the gap between an output and its target. But rewards don't give us a correct output to compare against. Reward-based e-prop handles that case.
