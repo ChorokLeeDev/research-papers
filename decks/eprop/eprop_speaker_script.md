@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1015 spoken words ≈ 6:46 (150 wpm) to 8:07 (125 wpm); ~7:32 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1035 spoken words ≈ 6:54 (150 wpm) to 8:17 (125 wpm); ~7:40 at a normal 135 wpm. This now needs a brisk pace to fit 7 minutes—the Slide 8 four-pair mapping is the longest section; shorten repeated explanation there first if you need buffer, keeping the verified numbers and comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -69,15 +69,26 @@ Second, a cue-accumulation memory task: cues arrive during the first second, and
 
 Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the same score as a standard A3C-LSTM network."
 
-## Slide 8: Critics / my own suggestions (~60 sec)
+## Slide 8: Limitations and my next tests (~60 sec)
 
-"To wrap up—limitations and my own ideas.
+"To wrap up, four limitations, each with the test I'd run.
 
-First, e-prop is still an approximation: it drops how a spike indirectly affects future errors through other recurrent neurons. In a harder test with extra hidden layers, symmetric e-prop failed while BPTT still worked. The symmetric version also needs weight transport (copying the output weights), per-synapse traces cost O(n^2) memory, and its biological prediction about trace timescales isn't tested yet.
+One: the online feedback misses some later effects that act through other neurons. Test—learn a predictor of that missing feedback and see how much it helps; the paper already uses such learned feedback, so this pushes it further.
 
-For future work, four ideas: recover the dropped paths with synthetic gradients; make the spike derivative learnable; run real energy benchmarks on Loihi or SpiNNaker; and give different neuron groups different memory timescales.
+Two: the spike's sensitivity uses a hand-chosen stand-in. Test—let the network learn it and compare.
+
+Three: every connection stores a trace, so large networks need a lot of memory. Test—measure memory and energy on spiking hardware like Loihi or SpiNNaker.
+
+Four: how long a neuron remembers depends on its adaptation setting. Test—compare short- and long-memory neuron groups on tasks with different delays.
 
 Thank you—happy to take questions!"
+
+> *Presenter note (not spoken) — Only if asked:*
+> *"Later effects through other neurons" (the paper's route (ii)): when neuron j spikes, it changes other neurons' later activity, which changes later error. The online learning signal omits this indirect future feedback; the eligibility trace still keeps each neuron's own past, so delayed learning still works. Concrete example: adding extra hidden layers made symmetric e-prop fail while BPTT still worked.*
+> *Memory cost (the paper's O(n²)): n = number of neurons; a densely connected network has about n² connections, each needing its own trace. More generally the cost scales with the number of connections S, so sparse networks cost less (O(S)).*
+> *Hand-chosen stand-in = surrogate (pseudo-derivative): a smooth slope used in place of the spike's true, non-differentiable slope. A learned predictor of missing feedback = synthetic gradients.*
+> *Biological prediction (optional): the paper predicts the length of a neuron's firing-history effect is correlated with how long its synapse's trace lasts, and offers this as experimentally testable—not yet validated. Just setting different model timescales would not test this claim.*
+
 
 ---
 

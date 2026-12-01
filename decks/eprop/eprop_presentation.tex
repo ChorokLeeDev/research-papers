@@ -252,34 +252,30 @@
   \end{itemize}
   \vspace{-0.2em}
   \begin{center}\footnotesize
-  {\color{LeeRed}$\Rightarrow$} BPTT-level, online + local + biological (framewise TIMIT $<$12\,Hz --- sparse).
+  {\color{LeeRed}$\Rightarrow$} BPTT-level accuracy, online $+$ local $+$ biologically plausible.
   \end{center}
 \end{frame}
 
 % ---------------------------------------------------------------- Slide 7
-\begin{frame}{Critics / my own suggestions}
+\begin{frame}{Limitations and my next tests}
   \rubric{1 slide + Q\&A, 40\%}
-  \key{A. Honest limitations (as the author)}
-  \begin{enumerate}\small
-    \item \textbf{Still an approximation --- drops route (ii).} Uses only $\partial E/\partial z_j^t$,
-      ignoring my spike's indirect effect on future loss \emph{via other neurons}
-      $\Rightarrow$ \emph{symmetric} e-prop falls behind BPTT when loss is salient late
-      (add a hidden layer $\to$ fails; Suppl.~Fig.~8).
-    \item \textbf{Slower convergence} than BPTT.
-    \item \textbf{Symmetric needs weight sharing} --- best version is least biological;
-      random e-prop is \emph{expected} to degrade on hard classification (not yet shown).
-    \item \textbf{$\mathcal{O}(n^2)$ memory} --- a burden for very large networks.
-    \item \textbf{Unverified prediction:} trace time constant \emph{correlated with}
-      the postsynaptic firing-history time constant.
-  \end{enumerate}
-  \key{B. My own suggestions}
-  \begin{itemize}\small
-    \item Push further on route (ii): the paper already combines e-prop with
-      \emph{synthetic gradients} (ref.~31/52) --- extend that as a systematic ablation.
-    \item Replace the crude triangular pseudo-derivative with a learnable surrogate.
-    \item Real on-chip demo on Loihi / SpiNNaker; measure energy--accuracy (so far only proposed).
-    \item Neuron populations with diverse time constants for different delay ranges.
-  \end{itemize}
+  \begin{center}\small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+    \toprule
+    \textbf{Limitation} & \textbf{My next test} \\
+    \midrule
+    Online feedback misses some later effects that act through other neurons.
+      & Learn a predictor of the missing feedback and test how much it helps. \\
+    Spike sensitivity uses a hand-chosen stand-in.
+      & Learn that stand-in and compare it with the fixed one. \\
+    Every connection stores a trace, so large networks need a lot of memory.
+      & Measure memory and learning energy on spiking hardware (Loihi / SpiNNaker). \\
+    Memory length depends on the neuron's adaptation setting.
+      & Compare short- and long-memory neuron groups on tasks with different delays. \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
 \end{frame}
 
 \end{document}
