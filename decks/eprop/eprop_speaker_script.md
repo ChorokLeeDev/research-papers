@@ -45,9 +45,9 @@ The first factor, in **green**, is the learning signal L_j^t — ideally, how a 
 
 "Next, how do we build both pieces?
 
-First, the eligibility trace depends on the neuron type. For standard LIF neurons, the trace fades away quickly. But for ALIF neurons—which have an adaptive firing threshold—the trace gets a slow memory component that lasts hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell and is the main reason e-prop is so powerful.
+First, the eligibility trace depends on the neuron type. For a standard LIF neuron, the trace is basically the recent presynaptic spikes, smoothed, times how sensitive the neuron's spike is right now. That memory fades within tens of milliseconds. But for an ALIF neuron—which has an adaptive firing threshold—the trace gains a slow component that lasts hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop can handle long time gaps.
 
-Second, we approximate the learning signal L_j^t by sending the current output error straight back to each neuron using feedback weights B_jk. The table shows three ways to set B_jk: Symmetric copies the output weights, which works best but isn't very biological; Random uses fixed random weights, which is most biological; and Adaptive learns the feedback weights locally."
+Second, we approximate the learning signal L_j^t by sending the current output error straight back to each neuron through feedback weights B_jk. There are three ways to set B_jk: Symmetric copies the output weights—it works best, but copying weights isn't brain-plausible; Random uses fixed random weights, which is the most brain-plausible; and Adaptive lets the feedback weights learn on their own with a local rule."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
@@ -55,13 +55,13 @@ Second, we approximate the learning signal L_j^t by sending the current output e
 
 The authors combine e-prop with an actor-critic setup so one spiking network learns both the value and the actions at the same time.
 
-This gives a three-factor learning rule in Equation 5. First, each synapse multiplies its local trace by its neuron-specific learning signal and smooths it over time. Then, a global reward error signal δ^t—acting like dopamine—gates the final weight update. Combining the learning signal with the trace before multiplying by δ^t cuts down gradient noise, so a single agent can learn stably without replay buffers."
+This gives a three-factor learning rule in Equation 5. For each synapse, e-prop first multiplies its local trace by that neuron's learning signal, and smooths the result over time. Then a single global reward-error signal δ^t—acting like dopamine—gates the final weight update. The key point: by combining the learning signal with the trace *first*, and only then multiplying by δ^t, the rule cuts down gradient noise—so a single agent can learn stably, with no replay buffer."
 
 ## Slide 7: Summary of key results (~55 sec)
 
-"The authors test e-prop on three tasks, and it matches BPTT across all of them while running completely online.
+"The authors test e-prop on three tasks. It runs completely online, yet comes close to BPTT on all of them.
 
-First, on TIMIT speech recognition, e-prop cuts framewise error from 52% down to 34.6%, almost matching BPTT's 32.9%—and gets 26.4% versus 24.7% on sequence recognition, while neurons fire sparsely below 12 Hz.
+First, on TIMIT speech recognition, e-prop cuts framewise error from 52% with a global signal down to 34.6%—close to BPTT's 32.9%—and gets 26.4% versus BPTT's 24.7% on sequence recognition, while neurons fire sparsely, below 12 Hz.
 
 Second, on a rodent delayed-cue memory task where cues appear early and the reward comes over two seconds later, only ALIF neurons with slow traces can solve it. Standard LIF neurons fail even with BPTT.
 
@@ -71,7 +71,7 @@ Third, on Atari games like Pong and Fishing Derby, a single online e-prop agent 
 
 "To wrap up, here are a few honest limitations from the authors and my own ideas.
 
-First, e-prop is still an approximation: it ignores how a spike indirectly affects future errors through other recurrent neurons. Because of this, it struggles when error signals only appear at the very end of deep recurrent chains. Also, symmetric e-prop still relies on weight sharing, storing a trace for every synapse takes O(n^2) memory, and the paper's biological prediction about trace timescales isn't experimentally verified yet.
+First, e-prop is still an approximation: it ignores how a spike indirectly affects future errors through other recurrent neurons. Because of this, it falls behind BPTT when the error only shows up at the very end of a long recurrent chain. Also, symmetric e-prop still needs weight transport—copying the output weights backward—storing one trace per synapse costs O(n^2) memory, and the paper's biological prediction about trace timescales hasn't been tested experimentally yet.
 
 For future work, I suggest four things: systematically testing synthetic gradients to recover those dropped indirect recurrent paths; replacing the simple triangular spike derivative with a learnable one; running real energy benchmarks on Loihi or SpiNNaker chips; and giving different neuron groups different memory timescales to handle both short and long delays.
 
