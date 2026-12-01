@@ -227,31 +227,30 @@
   \begin{columns}[T]
   \begin{column}{0.49\textwidth}
   \key{1. Speech recognition} {\scriptsize(TIMIT: labeled English speech recordings;
-  \emph{symmetric} e-prop --- random/adaptive similar here, Suppl.~Fig.~2)}
+  random/adaptive $\approx$ symmetric here)}
   \begin{itemize}\scriptsize
     \item Framewise (\textbf{800} neurons): global 52\% $\to$ \hi{e-prop 34.6\%} $\to$ BPTT 32.9\%
     \item Sequence (\textbf{2400} neurons): global 60\% $\to$ \hi{e-prop 26.4\%} $\to$ BPTT 24.7\%
-    \hfill{\scriptsize(two different tasks/networks)}
   \end{itemize}
   \end{column}
   \begin{column}{0.49\textwidth}
     \centering\includegraphics[width=0.93\linewidth]{assets/fig2c.png}\\[-0.2em]
-    {\scriptsize Fig.~2c: framewise (800) \& sequence (2400) error.}
+    {\scriptsize Fig.~2c: framewise (800) \& sequence (2400) --- two tasks/networks.}
   \end{column}
   \end{columns}
-  \vspace{-0.5em}
+  \vspace{0.1em}
   \key{2. Hard temporal credit assignment} (Fig.~3, rodent task)
-  \begin{itemize}\small
+  \begin{itemize}\scriptsize
     \item Cues in first 1050\,ms; loss non-zero only after 2100\,ms (supervised in last 150\,ms;
       reward-only: Suppl.~Fig.~5).
     \item \est{Solvable only with ALIF neurons} --- slow trace = ``highway'' to the future;
       plain LIF fails even with BPTT.
   \end{itemize}
   \key{3. Atari} (reward-based deep RL)
-  \begin{itemize}\small
+  \begin{itemize}\scriptsize
     \item \textbf{Pong}: A3C-LSTM-level, \est{online single agent}. \textbf{Fishing Derby}: matches LSTM reference.
   \end{itemize}
-  \vspace{-0.4em}
+  \vspace{-0.2em}
   \begin{center}\footnotesize
   {\color{LeeRed}$\Rightarrow$} BPTT-level, online + local + biological (framewise TIMIT $<$12\,Hz --- sparse).
   \end{center}
