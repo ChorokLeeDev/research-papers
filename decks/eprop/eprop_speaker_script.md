@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~935 spoken words ≈ 6:14 (150 wpm) to 7:29 (125 wpm); ~6:56 at a normal 135 wpm. Aim brisk-to-normal to stay under the 7-min target, and finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~950 spoken words ≈ 6:19 (150 wpm) to 7:36 (125 wpm); ~7:01 at a normal 135 wpm. Aim brisk to stay under the 7-min target, and finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
