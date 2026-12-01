@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1025 spoken words ≈ 6:50 (150 wpm) to 8:12 (125 wpm); ~7:36 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1055 spoken words ≈ 7:02 (150 wpm) to 8:26 (125 wpm); ~7:49 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -13,9 +13,9 @@ Pace estimate: ~1025 spoken words ≈ 6:50 (150 wpm) to 8:12 (125 wpm); ~7:36 at
 
 ## Slide 2: Background — why this work? (~45 sec)
 
-"The big question: how can the brain—and brain-like chips—learn inside recurrent spiking networks?
+"Quick basics first. A synapse is the connection between two neurons, and its weight sets how strongly one affects the other. Each neuron adds up its weighted inputs and fires a spike when its voltage reaches a threshold—so it's a small local unit, not a central decision-maker.
 
-Normally we train recurrent networks with Backpropagation Through Time, or BPTT: run forward, save every step, then send error signals backward through time.
+So the question is: how can the brain, and brain-like chips, learn inside recurrent spiking networks? Normally we use Backpropagation Through Time, or BPTT: run forward, save every step, then send errors backward through time.
 
 But the brain can't do that, and it's too costly on neuromorphic chips like Loihi or SpiNNaker. So the goal is an online, local rule that still gets close to BPTT."
 
@@ -37,7 +37,7 @@ The second factor, in **blue**, is the eligibility trace e_ji^t. Think of it as 
 
 The first factor, in **green**, is the learning signal L_j^t: neuron-specific feedback on how neuron j's activity relates to the error. Ideally that's the full effect of a spike on the total error—but that includes future, indirect effects, which BPTT only gets by going backward in time (Figure 1c, top). Because e-prop updates online, in real time, it can't wait to see the future—so it approximates: it broadcasts the error available right now back to each neuron through feedback weights (Figure 1d, bottom). So it uses the error we have now and leaves out the spike's later effects through other neurons.
 
-Putting it together: the trace remembers a synapse's earlier influence, the learning signal tells neuron j how its activity relates to the error, and multiplying the two tells each synapse how to change. The next slide shows the concrete broadcast mechanism."
+Putting it together: multiplying the learning signal by the trace tells each synapse how to change. The next slide shows the concrete broadcast mechanism."
 
 > *Presenter note (not spoken): spikes are non-differentiable, so the trace uses a smooth pseudo-derivative as a stand-in for the spike's slope. Mention only if asked.*
 

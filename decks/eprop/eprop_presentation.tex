@@ -82,7 +82,13 @@
 \begin{frame}{Background: Why this work?}
   \rubric{1 slide, 10\%}
   \key{Core question.} How can the brain learn in \textbf{recurrent, spiking} networks?
-  \vspace{0.5em}
+  \vspace{0.3em}
+  \begin{itemize}
+    \item \textbf{Basics:} a \textbf{synapse} is a connection; its \textbf{weight} sets how
+      strongly one neuron affects another. Each \textbf{neuron} sums its weighted inputs
+      and \obs{fires a spike} when its voltage hits a threshold --- a \emph{local} unit.
+  \end{itemize}
+  \vspace{0.3em}
   \begin{itemize}
     \item Deep nets train feedforward with backprop. RNNs use \key{BPTT}
       (Backprop Through Time): unroll along time, then backpropagate.
