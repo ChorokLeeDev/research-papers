@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1010 spoken words ≈ 6:44 (150 wpm) to 8:05 (125 wpm); ~7:29 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1015 spoken words ≈ 6:46 (150 wpm) to 8:07 (125 wpm); ~7:32 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -57,13 +57,13 @@ Second, the learning signal L_j^t is that broadcast: send the current output err
 
 "So far, we built the learning signal from the gap between an output and its target. But rewards don't give us a correct output to compare against. Reward-based e-prop handles that case.
 
-The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—acting like dopamine—gate the update. δ compares the reward just received plus the estimated value of the next state against the earlier prediction. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise. Together with a schedule where episodes gradually get longer while the learning rate decreases, one agent learns stably—no replay buffer, no parallel agents."
+The authors pair e-prop with an actor-critic setup, so one spiking network learns both the value and the actions at once. That gives the three-factor rule in Equation 5: multiply each synapse's local trace by its neuron's learning signal, smooth it, then let a single global reward-error signal δ^t—acting like dopamine—gate the update. δ compares the reward just received plus the estimated value of the next state against the earlier prediction. Combining the learning signal with the trace *first*, and only then multiplying by δ^t, cuts gradient noise. Together with a schedule where episodes gradually get longer while the learning rate decreases, one agent learns stably—no replay buffer, no parallel agents. Short episodes give varied, uncorrelated practice early on; longer ones later let the agent refine those skills."
 
 ## Slide 7: Summary of key results (~55 sec)
 
 "Three tasks. e-prop runs fully online, yet stays close to the stronger offline methods.
 
-First, speech recognition. The authors use TIMIT, a dataset of recorded English sentences labeled with their speech sounds. Compared with a global-feedback baseline at 52% framewise error, symmetric e-prop cuts it to 34.6%—close to BPTT's 32.9%—and reaches 26.4% versus 24.7% on sequence recognition (random and adaptive e-prop do about as well here). Neurons fire sparsely, below 12 Hz on the framewise task.
+First, speech recognition. The authors use TIMIT, a dataset of recorded English sentences labeled with their speech sounds. Compared with a global-feedback baseline at 52% framewise error, symmetric e-prop cuts it to 34.6%—close to BPTT's 32.9%—and reaches 26.4% versus 24.7% on sequence recognition (random and adaptive e-prop do about as well here).
 
 Second, a cue-accumulation memory task: cues arrive during the first second, and the network only gets its teaching feedback just after two seconds from the start. Networks with adaptive (ALIF) neurons solve it; the all-LIF version fails even with BPTT.
 
