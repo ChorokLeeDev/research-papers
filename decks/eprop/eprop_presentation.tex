@@ -135,25 +135,25 @@
       \;\trace{\left[\frac{dz_j^t}{dW_{ji}}\right]_{\text{local}}}
       \;=\; \sum_t \signal{L_j^t}\,\trace{e_{ji}^t} \eqnum{1}
   \]
+  \vspace{-0.6em}
   \begin{columns}[T]
   \begin{column}{0.46\textwidth}
-  \begin{itemize}\small
-    \item \trace{2nd factor} $=$ \trace{eligibility trace $e_{ji}^t$}: \textbf{local},
-      future-independent $\Rightarrow$ computed \textbf{forward}, locally, \& \emph{exact}.
-    \item \signal{1st factor} $=$ \signal{learning signal $L_j^t$} (ideal $dE/dz_j^t$):
-      BPTT gets it going \emph{backward}; online e-prop must \key{approximate} it.
-    \item Colors follow the paper's Fig.~1: \trace{blue $=$ eligibility trace},
-      \signal{green $=$ learning signal}.
+  \begin{itemize}\small\setlength{\itemsep}{0.25em}
+    \item \trace{Eligibility trace $e_{ji}^t$} (2nd factor): a synapse's own
+      \textbf{local record} of its past influence --- \textbf{forward}, local, \emph{exact}.
+    \item \signal{Learning signal $L_j^t$} (1st factor): \textbf{neuron-specific feedback}
+      on how $j$'s activity relates to the error. Ideal $L_j^t\!=\!dE/dz_j^t$ includes
+      \emph{future} effects (BPTT, \emph{backward}); online e-prop \key{approximates} it by
+      broadcasting the \emph{current} output error through weights $B_{jk}$.
+    \item Their product $\signal{L_j^t}\!\times\!\trace{e_{ji}^t}$ sets each synapse's
+      weight change. \emph{Next slide:} the $B_{jk}$ mechanism \& variants.
   \end{itemize}
-  \vspace{0.3em}
-  {\footnotesize\itshape Factorization is an exact identity; only the online
-  learning signal is approximated.}
   \end{column}
   \begin{column}{0.52\textwidth}
     \centering
     \includegraphics[width=0.9\linewidth]{assets/fig1c_band-03.png}\\[0.15em]
     \includegraphics[width=0.9\linewidth]{assets/fig1d_only-03.png}\\[-0.1em]
-    {\scriptsize Fig.~1c (top): \est{BPTT} backward (left arrow).
+    {\scriptsize Fig.~1c (top): \est{BPTT} backward (left arrow).\\
     Fig.~1d (bottom): e-prop forward \trace{traces} $+$ \signal{$L_j^t$}.}
   \end{column}
   \end{columns}

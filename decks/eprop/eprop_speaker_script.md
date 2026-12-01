@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~930 spoken words ≈ 6:11 (150 wpm) to 7:25 (125 wpm); ~6:52 at a normal 135 wpm. Aim brisk-to-normal to stay under the 7-min target, and finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~935 spoken words ≈ 6:14 (150 wpm) to 7:29 (125 wpm); ~6:56 at a normal 135 wpm. Aim brisk-to-normal to stay under the 7-min target, and finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -33,19 +33,19 @@ Before this paper, every method missed a piece. BPTT isn't biological. FORCE nee
 
 "Here is the main trick behind e-prop. Equation 1 takes the exact BPTT gradient and rewrites it as a **sum over time**—at each step, a product of two factors.
 
-The second factor, in **blue**, is the eligibility trace e_ji^t. It measures how this synapse affects the neuron's own spike output right now. Because it only looks at the past, each neuron builds it up forward in time, locally—this part is exact, no backward pass. (One caveat: spikes aren't differentiable, so it uses a smooth stand-in for the spike's slope.)
+The second factor, in **blue**, is the eligibility trace e_ji^t. Think of it as each synapse's own receipt of its past work: a local record of how it has been influencing the neuron. Because it only looks at the past, each neuron builds it up forward in time, locally—this part is exact, no backward pass.
 
-The first factor, in **green**, is the learning signal L_j^t—ideally, how a spike affects the total error. BPTT gets this by going backward through time (Figure 1c, top). e-prop can't do that online, so it approximates: take the output error available right now and broadcast it back through feedback weights (Figure 1d, bottom). That keeps the current error but drops the future, indirect effects—that's the one approximation in e-prop. The next slide shows the concrete formula for that broadcast.
+The first factor, in **green**, is the learning signal L_j^t: neuron-specific feedback on how neuron j's activity relates to the error. Ideally that's the full effect of a spike on the total error—but that includes future, indirect effects, which BPTT only gets by going backward in time (Figure 1c, top). e-prop can't do that online, so it approximates: it broadcasts the error available right now back to each neuron through feedback weights (Figure 1d, bottom). It keeps the current error but drops the future part—the one approximation in e-prop.
 
-(Color note: this slide follows the paper's Fig. 1—blue = eligibility trace, green = learning signal.)"
+Putting it together: the trace remembers a synapse's earlier influence, the learning signal tells neuron j how its activity relates to the error, and multiplying the two tells each synapse how to change. The next slide shows the concrete broadcast mechanism and its variants."
 
 ## Slide 5: Methods 2 — trace & learning signal (~55 sec)
 
-"Next, how do we build both pieces?
+"Now the concrete mechanism—how we build both pieces.
 
-First, the eligibility trace depends on the neuron type. For a standard LIF neuron, the trace is basically the recent presynaptic spikes, smoothed, times how sensitive the neuron's spike is right now. That memory fades within tens of milliseconds. But for an ALIF neuron—which has an adaptive firing threshold—the trace gains a slow component that lasts hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop can handle long time gaps.
+First, the eligibility trace depends on the neuron type. For a standard LIF neuron, it fades within tens of milliseconds. But for an ALIF neuron—with an adaptive firing threshold—the trace gains a slow component lasting hundreds of milliseconds to seconds. That slow trace works like an LSTM's memory cell, and it's the main reason e-prop handles long time gaps.
 
-Second, we approximate the learning signal L_j^t by sending the current output error straight back to each neuron through feedback weights B_jk. There are three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random feedback weights; and Adaptive updates the feedback weights locally."
+Second, the learning signal L_j^t is the broadcast I mentioned: send the current output error back to each neuron through feedback weights B_jk. There are three ways to set B_jk: Symmetric reuses the output weights; Random keeps fixed random feedback weights; and Adaptive updates the feedback weights locally."
 
 ## Slide 6: Methods 3 — reward-based e-prop (deep RL) (~45 sec)
 
