@@ -3,7 +3,7 @@
 Paper: Bellec et al., *A solution to the learning dilemma for recurrent networks of spiking neurons*, Nature Communications 11, 3625 (2020).
 Course: BCS.50041 · Target: ~6.5 min speaking (7-min slot, 10-min hard cutoff with Q&A).
 
-Pace estimate: ~1015 spoken words ≈ 6:46 (150 wpm) to 8:07 (125 wpm); ~7:32 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
+Pace estimate: ~1005 spoken words ≈ 6:42 (150 wpm) to 8:02 (125 wpm); ~7:26 at a normal 135 wpm. At 7 minutes this needs a brisk pace—if you want more buffer, shorten repeated explanation rather than cutting the verified numbers or comparisons. Finish Slide 4 by the 2:30–3:00 mark.
 
 ---
 
@@ -69,11 +69,11 @@ Second, a cue-accumulation memory task: cues arrive during the first second, and
 
 Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the same score as a standard A3C-LSTM network."
 
-## Slide 8: Limitations and my next tests (~60 sec)
+## Slide 8: Limitations and future works (~55 sec)
 
 "Finally, four limitations—and what I'd try for each.
 
-The online feedback misses later effects that go through other neurons; I'd test a learned predictor for it, building on the learned feedback the paper already uses.
+The online feedback misses later effects that go through other neurons; I'd test a learned predictor for it.
 
 The spike's sensitivity uses a hand-picked stand-in; I'd let the network learn it and compare.
 
@@ -89,7 +89,7 @@ Thank you—I'm happy to take questions."
 >   - *Concrete example:* adding extra hidden layers made symmetric e-prop fail while BPTT still worked.
 > - **Memory cost (O(n²)):** n = number of neurons; a dense network has ~n² connections, each needing its own trace. More generally it scales with the connection count S, so sparse networks cost less (O(S)).
 > - **Hand-chosen stand-in = surrogate (pseudo-derivative):** a smooth slope used in place of the spike's true, non-differentiable slope.
-> - **Learned predictor of missing feedback = synthetic gradients.**
+> - **Learned predictor of missing feedback = synthetic gradients.** The paper already discusses combining e-prop traces with synthetic gradients (prior work), so this proposal evaluates and extends that—it isn't a new invention or an exact recovery of the future gradient.
 > - **Biological prediction:** the paper predicts a neuron's firing-history length is *correlated* with how long its synapse's trace lasts, and calls it experimentally testable—not yet validated. Just setting different model timescales would not test this.
 
 
