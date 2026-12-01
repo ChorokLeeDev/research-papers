@@ -57,9 +57,9 @@ The authors pair e-prop with an actor-critic setup, so one spiking network learn
 
 "Three tasks. e-prop runs fully online, yet stays close to the stronger offline methods.
 
-First, TIMIT speech: e-prop cuts framewise error from 52% down to 34.6%—close to BPTT's 32.9%—and 26.4% versus 24.7% on sequence recognition, with neurons firing sparsely, below 12 Hz on the framewise task.
+First, TIMIT speech: compared with a global-feedback baseline at 52% framewise error, symmetric e-prop cuts it to 34.6%—close to BPTT's 32.9%—and reaches 26.4% versus 24.7% on sequence recognition, with neurons firing sparsely, below 12 Hz on the framewise task.
 
-Second, a cue-accumulation memory task: the rodent sees cues in the first second, and only after a two-second delay gets the teacher signal telling it which side had more cues. Only ALIF neurons with slow traces carry memory that far—plain LIF fails even with BPTT.
+Second, a cue-accumulation memory task: cues arrive during the first second, and the network only gets its teaching feedback just after two seconds from the start. Networks with adaptive (ALIF) neurons solve it; the all-LIF version fails even with BPTT.
 
 Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the same score as a standard A3C-LSTM network."
 
@@ -67,7 +67,7 @@ Third, Atari—Pong and Fishing Derby: a single online e-prop agent reaches the 
 
 "To wrap up—limitations and my own ideas.
 
-First, e-prop is still an approximation: it drops how a spike indirectly affects future errors through other recurrent neurons. The paper shows this bites in a harder version with extra hidden layers blocking that path—there, symmetric e-prop failed while BPTT still worked. It also needs weight transport (copying the output weights), per-synapse traces cost O(n^2) memory, and its biological prediction about trace timescales isn't tested yet.
+First, e-prop is still an approximation: it drops how a spike indirectly affects future errors through other recurrent neurons. In a harder test with extra hidden layers, symmetric e-prop failed while BPTT still worked. The symmetric version also needs weight transport (copying the output weights), per-synapse traces cost O(n^2) memory, and its biological prediction about trace timescales isn't tested yet.
 
 For future work, four ideas: test synthetic gradients to recover those dropped paths; replace the simple triangular spike derivative with a learnable one; run real energy benchmarks on Loihi or SpiNNaker; and give different neuron groups different memory timescales for short and long delays.
 
