@@ -145,7 +145,8 @@ it needs $z$ relevant \emph{and} exogenous (the latter we cannot verify).}
 volatility together, so part of measured persistence is shared exposure
 (confounding). \textbf{(2) Measurement error} --- RV is a noisy proxy for latent
 volatility, so noise in $x$ can distort the estimate.
-\why{show plain OLS on $x$ is biased --- motivating the need for an instrument.}
+\why{explain why shared drivers or measurement error \emph{can} bias OLS, even
+after FE --- motivating the need for an instrument.}
 \sol{we need \textbf{exogenous} variation in today's volatility $\Rightarrow$ step 5.}}
 
 \begin{tikzpicture}
@@ -208,7 +209,7 @@ $N$     & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}951 \\
 \end{tabular}}\vspace{1.5mm}
 \end{minipage}}
 \end{center}\vspace{1mm}
-\fig{fig2_methods.pdf}{0.44}{Fig. 4. Persistence coefficient across methods (95\% CI).}
+\fig{fig2_methods.pdf}{0.40}{Fig. 4. Persistence coefficient across methods (95\% CI).}
 \why{now that $z$ is strong, read $\beta$ across OLS/FE, 2SLS and a WLS check.}
 \sol{\key{$\beta \approx 0.71$} and barely moves across methods --- stable, not a
 one-method artifact. In the log--log fit, \key{1\% higher RV today $\approx$ 0.71\%

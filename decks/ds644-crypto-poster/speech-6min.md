@@ -13,7 +13,7 @@ Timings are cumulative cues, not spoken.
 
 ---
 
-**[0:00 — Steps ①② Hook + research question + answer]**
+**[0:00 — Step ① Hook + research question + answer]**
 "Everyone who trades crypto knows that calm days and wild days come in streaks —
 if a coin is volatile today, it tends to stay volatile tomorrow. My question is
 whether that is *causal*: does a coin's own volatility today actually *raise* its
