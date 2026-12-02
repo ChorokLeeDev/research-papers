@@ -32,9 +32,12 @@ margin** on every edge (inside typical printer no-print borders). Each slice is
 
 1. **Print `poster_a4_tiles.pdf` at 100% / Actual size** (landscape, A4, one
    page per sheet, color). Do NOT "fit to page" — that rescales the slices.
-2. **Trim the 5 mm white margin off all four edges** of each sheet, down to the
-   printed content edge (a guillotine/ruler is cleanest). The trim line is the
-   edge of the colored content.
+2. **Trim exactly 5 mm from each of the four paper edges**, leaving a
+   **287 × 200 mm** sheet — measure from the paper edge with a ruler, do NOT cut
+   to where the coloured ink ends. Several tiles have white space *inside* their
+   287 × 200 mm core (it is part of the poster), so cutting to the ink edge would
+   remove required margin and the tiles would no longer line up. A guillotine
+   with a 5 mm fence is cleanest.
 3. **Butt-join** the trimmed sheets edge-to-edge in the 4×4 order (no gutters —
    the content is continuous across seams). Tape on the back.
 4. Mount the assembled 1148 × 800 mm sheet centred on the A0 board.
