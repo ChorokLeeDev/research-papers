@@ -1,0 +1,37 @@
+DS644 — Project Milestone #3 (due Dec 4)
+Google Slides submission — paste into slide 3 ("Your Name & Title").
+Replace the heading with your name; keep it to one slide. Numbers are the frozen/recomputed
+values (source_audit.json).
+
+=====================================================================
+TITLE (slide heading)
+=====================================================================
+이초록 (Chorok Lee) — Does Volatility Cause Volatility?
+A leave-one-out IV estimate of next-day volatility persistence in crypto
+
+=====================================================================
+BULLETS (paste as the slide body)
+=====================================================================
+• Main research question: Does a coin's own return volatility today causally
+  raise its volatility tomorrow — not just autocorrelation, but a causal effect
+  once endogeneity (common drivers + measurement error) is handled?
+
+• Data: 10 major coins, daily, 2020-01-01 to 2025-10-29, N = 20,961 coin-days
+  (unbalanced; SOL lists later). Two feeds: daily returns from Binance daily
+  klines + a separately-imported 5-minute realized-variance (RV) series.
+  Main variables: y = next-day log RV, x = today's own log RV,
+  z = log of the other coins' average raw RV (leave-one-out instrument).
+
+• Regression equation (DGP) & estimation: two-way fixed-effects panel
+  y_it = β·x_it + α_i (coin FE) + δ_t (day FE) + ε_it, estimated by 2SLS with
+  the leave-one-out instrument z. Also OLS/FE, WLS (sensitivity), probit/logit
+  (large-move probability), and a DiD event-study check. [IV / 2SLS — not a
+  Bartik/shift-share design.]
+
+• Expected results: a stable persistence coefficient β ≈ 0.71 across OLS/FE/2SLS
+  (first-stage F ≈ 80). Honest caveat: a placebo lead-instrument is larger
+  (≈ 1.46 > 0.71), so β is presented as causally-motivated but unverified, not
+  structural.
+
+• (Optional) Course-method coverage: IV, panel FE, WLS/GLS, discrete choice
+  (probit/logit), and DiD — on one coherent empirical question.

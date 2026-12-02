@@ -1,17 +1,21 @@
 # DS644 — "Does Volatility Cause Volatility?" (A4→A0 poster)
 
-Copied PDF snapshot of the DS644 Advanced Econometrics term-project poster,
+Copied snapshot of the DS644 Advanced Econometrics term-project poster,
 following the copied-course-deck convention used for `eprop` and `timeseries`.
 The editable source-of-truth lives in the course repo.
 
-- [A4 panels PDF](panels.pdf): 13 A4-landscape panels; print at 100% and tile
-  4×4 onto one A0 board (13 panels, last 3 cells blank; see [print & mount](print_and_mount.md)).
-- [Editable PowerPoint](panels.pptx) — the editable master.
-- [Archive LaTeX](slides.tex) and [its PDF](slides.pdf).
-- [A0 assembled preview](a0_preview.png).
-- [Poster text](poster_text.md) and [speaking notes](speaking-notes.md).
+- [Poster PDF](poster.pdf) — **primary**: one continuous A0-landscape poster
+  (1189×841 mm), KAIST-blue house style, results-dominant, honest scope.
+- [A4 tiles PDF](poster_a4_tiles.pdf): 16 A4-landscape tiles (287×200 mm slices,
+  5 mm margins, clipped); print at 100% and butt-join 4×4 → A0 (see
+  [print & mount](print_and_mount.md)).
+- [6-minute script](speech-6min.md) — timed presentation script with honest caveats.
+- [Milestone #3 text](revise-dec4.txt) — Google-Slides-pasteable (Dec 4).
 - [Source audit](source_audit.json): recomputed frozen numbers, instrument
   definition, data inputs, and the honest-framing corrections.
+- Archive only: the earlier 13-panel deck ([panels.pptx](panels.pptx),
+  [slides.tex](slides.tex)/[PDF](slides.pdf), [a0_preview.png](a0_preview.png),
+  [poster_text.md](poster_text.md), [speaking-notes.md](speaking-notes.md)).
 
 ## What it shows
 

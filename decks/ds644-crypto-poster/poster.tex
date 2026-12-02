@@ -1,0 +1,226 @@
+% DS644 term-project poster — SINGLE continuous A0-landscape poster.
+% House style modeled on the Stanford/ICME example posters: coloured title
+% banner, boxed sections with header bars, figure captions, dense balanced
+% columns (fill the space). Column/section order follows the 6-minute script.
+% Print as A4 tiles and assemble, in COLOR. No-install stack; compile with xelatex.
+\documentclass{article}
+\usepackage[a0paper,landscape,margin=20.5mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\setCJKmainfont{Apple SD Gothic Neo}
+\setmainfont{Times New Roman}            % serif body (guideline)
+\newfontfamily\titlefont{Helvetica Neue} % sans-serif titles (guideline)
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\definecolor{cardinal}{HTML}{004191}     % KAIST blue (banner)
+\definecolor{cardinaldk}{HTML}{002E66}
+\definecolor{accent}{HTML}{2166AC}
+\definecolor{accentdk}{HTML}{16345C}
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{boxline}{HTML}{C9D4E3}
+\definecolor{hdrbg}{HTML}{E9EEF5}
+\definecolor{LeeRed}{HTML}{A6271F}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+% ---- section card: a bordered box with a filled header bar (Example-1 style) ----
+% #1 = title, #2 = body
+\newcommand{\card}[2]{%
+\par\vspace{2mm}%
+\begin{tikzpicture}
+\node[inner sep=0pt]  (c) {%
+  \begin{minipage}{\dimexpr\linewidth-8mm}
+  \colorbox{hdrbg}{\makebox[\dimexpr\linewidth-6mm][c]{\rule[-1.3ex]{0pt}{4.4ex}\titlefont\bfseries\fontsize{27}{31}\selectfont\textcolor{cardinal}{#1}}}\\[2mm]
+  #2
+  \vspace{2mm}
+  \end{minipage}};
+\draw[boxline,line width=1pt,rounded corners=3pt]
+  ($(c.north west)+(-3mm,3mm)$) rectangle ($(c.south east)+(3mm,-3mm)$);
+\end{tikzpicture}\par}
+
+\newcommand{\key}[1]{\textcolor{LeeRed}{\textbf{#1}}}
+% figure with caption, filling the card width
+\newcommand{\fig}[3]{\par\vspace{2mm}\begin{center}\includegraphics[width=#2\linewidth]{figures/#1}\end{center}%
+\vspace{-1mm}{\fontsize{16}{20}\selectfont\itshape #3\par}\vspace{1mm}}
+
+\begin{document}
+
+% ===================== CRIMSON TITLE BANNER =====================
+\noindent\colorbox{cardinal}{\makebox[\dimexpr\textwidth-2\fboxsep][l]{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep}
+\vspace{3mm}
+\begin{center}
+{\titlefont\bfseries\fontsize{50}{58}\selectfont\color{white} Does Volatility Cause Volatility?}\\[5mm]
+{\titlefont\fontsize{24}{30}\selectfont\color{white} A leave-one-out market instrument for next-day volatility persistence in crypto}\\[6mm]
+{\titlefont\fontsize{19}{24}\selectfont\color{white} 이초록 (Chorok Lee) · Student 20253974 \quad\textbullet\quad DS644 Advanced Econometrics \quad\textbullet\quad 10 coins, daily, 2020--2025, $N = 20{,}961$ coin-days}
+\end{center}
+\vspace{3mm}
+\end{minipage}}}
+
+\vspace{4mm}
+% ---- answer bar (두괄식; satisfies grader Q1) ----
+\noindent\begin{tikzpicture}
+\node[inner sep=0pt](a){\begin{minipage}{\dimexpr\textwidth-8mm}\vspace{2mm}\centering
+{\fontsize{30}{40}\selectfont \textbf{Research question:} does a coin's \emph{own} volatility today \emph{causally} raise its volatility tomorrow?\quad
+\key{Answer --- a 2SLS persistence estimate $\boldsymbol{\beta \approx 0.71}$: stable, but causally unverified.}}\\[2mm]
+{\fontsize{20}{26}\selectfont\itshape In plain terms: when a coin swings wildly today, does that turbulence itself cause wild swings tomorrow --- or is it just riding a market-wide wave?}
+\vspace{2mm}\end{minipage}};
+\draw[cardinal,line width=1.5pt,rounded corners=3pt]($(a.north west)+(-4mm,2mm)$) rectangle ($(a.south east)+(4mm,-2mm)$);
+\end{tikzpicture}
+
+\vspace{4mm}
+% ===================== THREE COLUMNS =====================
+\newcommand{\colw}{0.318\textwidth}
+\noindent
+% ---------------- COLUMN 1 ----------------
+\begin{minipage}[t]{\colw}
+\fontsize{22}{29}\selectfont
+
+\card{Motivation \& the answer up front}{%
+Calm days and wild days come in \textbf{streaks}: a coin that is volatile today
+tends to stay volatile tomorrow. We ask whether that is \emph{causal} --- does a
+coin's own volatility today \emph{raise} its volatility tomorrow, once the two
+are untangled?\par\medskip
+\key{Answer:} an instrumental-variables estimate of $\beta \approx 0.71$, stable
+across OLS, fixed effects, and 2SLS. We present it as causally-motivated but
+\key{unverified} --- our own placebo check pushes back (see Limitations).}
+
+\card{What we measure, on what data}{%
+One observation $=$ one coin on one day: \textbf{10 coins, daily, 2020-01-01 to
+2025-10-29}, $N = 20{,}961$ coin-days (unbalanced --- Solana lists later). Two
+separate feeds: daily close-to-close returns from Binance daily candles, and a
+separately-imported daily realized-variance (RV) series built from 5-minute
+returns. \textbf{RV} $=$ each day's 5-minute returns squared and summed --- how
+much the coin bounced that day.}
+
+\card{Variables \& model (DGP)}{%
+\begin{center}\fontsize{24}{30}\selectfont\color{accentdk}
+$\; y_{it} \;=\; \beta\, x_{it} \;+\; \alpha_i \;+\; \delta_t \;+\; \varepsilon_{it}\;$
+\end{center}\vspace{1mm}
+{\fontsize{20}{27}\selectfont
+\begin{tabular}{@{}r@{\hspace{2mm}}p{0.74\linewidth}@{}}
+$y_{it}$ & \textbf{outcome} --- next-day log RV of coin $i$ (tomorrow's turbulence)\\[1mm]
+$x_{it}$ & \textbf{regressor} --- today's own log RV (endogenous)\\[1mm]
+$\beta$  & \textbf{persistence} --- the coefficient of interest\\[1mm]
+$z_{it}$ & \textbf{candidate instrument} --- log of the other coins' average raw RV\\[1mm]
+$\alpha_i,\delta_t$ & coin ($i$) and day ($t$) fixed effects; $\varepsilon_{it}$ error\\
+\end{tabular}}\par\vspace{1mm}
+\key{DGP concern:} shared market shocks or measurement error \emph{can} leave
+$x$ correlated with $\varepsilon$ even after FE. 2SLS estimates $\beta$ using the
+candidate $z$ --- a causal reading needs $z$ relevant \emph{and} exogenous
+(the latter is what we cannot verify).
+\fig{schema_persistence.pdf}{0.66}{Fig. 1. Same-coin persistence: today's $x$ $\to$ tomorrow's $y$.}}
+
+\card{Why a naive regression isn't causal}{%
+Two problems bias the causal reading of a plain regression of $y$ on $x$:\par\smallskip
+\textbf{(1) Common drivers} --- market-wide forces move today's and tomorrow's
+volatility together, so part of the measured persistence is shared exposure, not
+a causal link (confounding).\par\smallskip
+\textbf{(2) Measurement error} --- RV is a noisy proxy for latent volatility, so
+noise in $x$ can distort the estimate.\par\medskip
+Either breaks OLS $\Rightarrow$ we need an \textbf{instrument}: variation in
+today's volatility plausibly unrelated to the error.}
+
+\card{Key terms}{%
+\begin{tabular}{@{}p{0.30\linewidth}@{\hspace{2mm}}p{0.62\linewidth}@{}}
+\textbf{RV} & realized variance: daily sum of squared 5-min returns.\\[1.2mm]
+\textbf{Persistence $\beta$} & how strongly today's log RV carries into tomorrow's.\\[1.2mm]
+\textbf{Instrument ($z$)} & a lever that moves $x$ but (ideally) hits $y$ only through $x$.\\[1.2mm]
+\textbf{First stage} & regression of $x$ on $z$; $F$ measures its strength.\\[1.2mm]
+\textbf{Exclusion} & $z$ affects $y$ \emph{only} through $x$ --- the key IV assumption.\\[1.2mm]
+\textbf{2SLS} & two-stage least squares: IV estimate of $\beta$.\\[1.2mm]
+\textbf{AME} & average marginal effect: average local slope of a probability.\\[1.2mm]
+\textbf{DiD} & difference-in-differences: treated-vs-control change around an event.\\
+\end{tabular}}
+
+\end{minipage}\hfill
+% ---------------- COLUMN 2 ----------------
+\begin{minipage}[t]{\colw}
+\fontsize{22}{29}\selectfont
+
+\card{Borrow the rest of the market}{%
+On a turbulent day the \emph{whole} market is turbulent, so the other coins'
+average volatility moves my coin's volatility today (relevance). The instrument
+is the log of the average \textbf{raw} RV of the other coins that day:
+\[ z_{it} = \log\!\Big[\tfrac{1}{n_t-1}\textstyle\sum_{j\neq i} RV_{jt}\Big]. \]
+\fig{schema_instrument.pdf}{0.67}{Fig. 2. Construction of $z$; solid $=$ first-stage relevance, dashed $=$ exclusion concern.}
+\key{Not a Bartik / shift-share design} (no exposure weights) --- a mechanically
+constructed market average, used as a candidate instrument.}
+
+\card{The instrument is strong (even if negative)}{%
+\fig{fig1_first_stage.pdf}{0.46}{Fig. 3. First stage: strong but negative within-relation, $F \approx 80$.}
+Strong relevance: $F \approx 80 \gg 10$. The \emph{negative} sign is mechanical
+--- hold the day's total volatility fixed, and if the other coins are high, my
+coin is relatively low. Direction is irrelevant for a valid instrument; strength
+is what matters.}
+
+\card{Headline: persistence across methods}{%
+\fig{fig2_methods.pdf}{0.46}{Fig. 4. Persistence coefficient across methods (95\% CI).}
+\vspace{-1mm}{\centering\fontsize{21}{26}\selectfont
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+ & OLS/FE & 2SLS & WLS$^\ast$ & Over-ID \\
+\midrule
+$\beta$ & 0.7052 & 0.7078 & 0.6818 & 0.7095 \\
+SE      & (0.0100) & (0.0100) & (0.0211) & --- \\
+$N$     & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}951 \\
+\bottomrule
+\end{tabular}\par}\vspace{1.5mm}
+{\key{Interpretation:} the persistence coefficient is $\approx 0.71$ and barely
+moves across OLS, FE, 2SLS and WLS --- the estimate is \emph{stable}, not an
+artifact of one method.}\par\vspace{1.5mm}
+{\fontsize{18}{23}\selectfont Clustered SE (by coin) in parentheses; a dash means
+not reported in the frozen results. First-stage $F=80$; Sargan $p=0.357$ on the
+over-ID row (split \emph{mean-log-RV} instruments, $N=20{,}951$).
+$^\ast$WLS $=$ weighting after unweighted FE demeaning, not an exact weighted fit.}}
+
+\end{minipage}\hfill
+% ---------------- COLUMN 3 ----------------
+\begin{minipage}[t]{\colw}
+\fontsize{22}{29}\selectfont
+
+\card{Robustness: does it hold as a probability?}{%
+A ``\textbf{big move}'' $=$ tomorrow's $|r|$ in that coin's largest 10\% of
+absolute returns (threshold from the coin's full history $\Rightarrow$ in-sample).
+\fig{schema_bigmove.pdf}{0.52}{Fig. 5. Big-move classification rule.}
+Probit / logit, with the market term as an \emph{included} control (not
+IV-probit): the \textbf{probit average marginal effect} is $\approx 6.15$ pp per
+log-RV unit (logit agrees in sign) --- an average \emph{local} association, not a
+one-unit jump.}
+
+\card{A separate lens: event studies (DiD)}{%
+A \emph{separate} event-based comparison --- it measures event effects on RV and
+does \textbf{not} validate $\beta$.
+\fig{schema_did.pdf}{0.61}{Fig. 6. DiD design: treated vs comparison, $\pm$90-day estimate / $\pm$60-day plot window.}
+Spot-ETF (2024-01-10): DiD $+0.21$, imprecise ($t=1.6$); China ban (2021-05-21):
+$\approx 0$. Pre-trend slopes are descriptive, not tests --- no ``passes
+parallel trends'' claim.\par\smallskip
+\key{Interpretation:} the same tool is credible for neither event here --- a
+market-wide shock leaves no clean control group.}
+
+\card{Discussion \& honest limitations}{%
+The estimate is large and stable, but we stop short of calling it structural ---
+a lead-instrument sensitivity check raises the main concern:
+\fig{fig_placebo.pdf}{0.56}{Fig. 7. Lead-instrument check: a future-market instrument gives a \emph{larger} $\beta$ (0.71 vs 1.46) --- a warning for exogeneity, not a proof of failure.}
+\key{A placebo lead-instrument is larger} ($\beta \approx 1.46 > 0.71$), raising
+a real exclusion concern --- the causal reading stays unverified. A
+non-significant Sargan is not proof of validity; with $\sim$10 coins, cluster
+inference is approximate. \key{No} market-beating or first-in-literature claim.\par\medskip
+\textbf{Takeaway:} crypto volatility persistence is large and robust \emph{as an
+estimate} ($\approx 0.71$) --- and we are honest about how far the causal reading
+goes.}
+
+{\fontsize{17}{21}\selectfont\vspace{2mm}
+\textbf{References.}\, [1] Andersen \& Bollerslev (1998), realized variance.\,
+[2] Goldsmith-Pinkham, Sorkin \& Swift (2020), shift-share / leave-one-out IV.\\
+\textbf{Data \& provenance:} Binance daily klines $+$ separate 5-min RV series;
+panel SHA-256 f5a81ec0\ldots f0ca; numbers recomputed in \texttt{source\_audit.json};
+discrete-choice framing verified vs Lecture 9. \texttt{analysis/} frozen.\par}
+
+\end{minipage}
+\end{document}
