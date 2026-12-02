@@ -43,10 +43,30 @@
   ($(c.north west)+(-3mm,3mm)$) rectangle ($(c.south east)+(3mm,-3mm)$);
 \end{tikzpicture}\par}
 
+% ---- NUMBERED section card: step badge + title in the header bar ----
+% #1 = step number, #2 = title, #3 = body
+\newcommand{\cardn}[3]{%
+\par\vspace{1.2mm}%
+\begin{tikzpicture}
+\node[inner sep=0pt]  (c) {%
+  \begin{minipage}{\dimexpr\linewidth-8mm}
+  \colorbox{hdrbg}{\makebox[\dimexpr\linewidth-6mm][l]{\rule[-1.3ex]{0pt}{4.4ex}%
+    \tikz[baseline=-0.6ex]{\node[circle,fill=cardinal,text=white,inner sep=0pt,minimum size=7.5mm,font=\titlefont\bfseries\fontsize{22}{22}\selectfont](n){#1};}\hspace{2.5mm}%
+    \titlefont\bfseries\fontsize{26}{30}\selectfont\textcolor{cardinal}{#2}}}\\[2mm]
+  #3
+  \vspace{2mm}
+  \end{minipage}};
+\draw[boxline,line width=1pt,rounded corners=3pt]
+  ($(c.north west)+(-3mm,3mm)$) rectangle ($(c.south east)+(3mm,-3mm)$);
+\end{tikzpicture}\par}
+
 \newcommand{\key}[1]{\textcolor{LeeRed}{\textbf{#1}}}
+% Why/So spine lines: compact, tagged, carry the reasoning (speaker-note grade)
+\newcommand{\why}[1]{\par{\fontsize{18}{23}\selectfont\textcolor{cardinal}{\textbf{Why\,$\rightarrow$}}\ \itshape #1\par}}
+\newcommand{\sol}[1]{\par{\fontsize{18}{23}\selectfont\textcolor{cardinaldk}{\textbf{So\,$\rightarrow$}}\ \itshape #1\par}}
 % figure with caption, filling the card width
-\newcommand{\fig}[3]{\par\vspace{2mm}\begin{center}\includegraphics[width=#2\linewidth]{figures/#1}\end{center}%
-\vspace{-1mm}{\fontsize{16}{20}\selectfont\itshape #3\par}\vspace{1mm}}
+\newcommand{\fig}[3]{\par\vspace{1mm}\begin{center}\includegraphics[width=#2\linewidth]{figures/#1}\end{center}%
+\vspace{-1.5mm}{\fontsize{15}{19}\selectfont\itshape #3\par}\vspace{0.5mm}}
 
 \begin{document}
 
@@ -55,50 +75,55 @@
 \begin{minipage}{\dimexpr\textwidth-2\fboxsep}
 \vspace{3mm}
 \begin{center}
-{\titlefont\bfseries\fontsize{50}{58}\selectfont\color{white} Does Volatility Cause Volatility?}\\[5mm]
-{\titlefont\fontsize{24}{30}\selectfont\color{white} A leave-one-out market instrument for next-day volatility persistence in crypto}\\[6mm]
+{\titlefont\bfseries\fontsize{50}{58}\selectfont\color{white} Does Volatility Cause Volatility?}\\[3mm]
+{\titlefont\fontsize{24}{30}\selectfont\color{white} A leave-one-out market instrument for next-day volatility persistence in crypto}\\[4mm]
 {\titlefont\fontsize{19}{24}\selectfont\color{white} 이초록 (Chorok Lee) · Student 20253974 \quad\textbullet\quad DS644 Advanced Econometrics \quad\textbullet\quad 10 coins, daily, 2020--2025, $N = 20{,}961$ coin-days}
 \end{center}
-\vspace{3mm}
+\vspace{2mm}
 \end{minipage}}}
 
-\vspace{4mm}
+\vspace{2.5mm}
 % ---- answer bar (두괄식; satisfies grader Q1) ----
 \noindent\begin{tikzpicture}
 \node[inner sep=0pt](a){\begin{minipage}{\dimexpr\textwidth-8mm}\vspace{2mm}\centering
-{\fontsize{30}{40}\selectfont \textbf{Research question:} does a coin's \emph{own} volatility today \emph{causally} raise its volatility tomorrow?\quad
+{\fontsize{27}{34}\selectfont \textbf{Research question:} does a coin's \emph{own} volatility today \emph{causally} raise its volatility tomorrow?\quad
 \key{Answer --- a 2SLS persistence estimate $\boldsymbol{\beta \approx 0.71}$: stable, but causally unverified.}}\\[2mm]
-{\fontsize{20}{26}\selectfont\itshape In plain terms: when a coin swings wildly today, does that turbulence itself cause wild swings tomorrow --- or is it just riding a market-wide wave?}
+{\fontsize{19}{25}\selectfont\itshape In plain terms: when a coin swings wildly today, does that turbulence itself cause wild swings tomorrow --- or is it just riding a market-wide wave?}
 \vspace{2mm}\end{minipage}};
 \draw[cardinal,line width=1.5pt,rounded corners=3pt]($(a.north west)+(-4mm,2mm)$) rectangle ($(a.south east)+(4mm,-2mm)$);
 \end{tikzpicture}
 
-\vspace{4mm}
+\vspace{2.5mm}
+% ---- reading-path hint ----
+\noindent{\centering\fontsize{18}{22}\selectfont\itshape\textcolor{cardinal}{Read the ten numbered steps in order: left column top\,$\to$\,bottom, then middle, then right. Each step gives \textbf{Why\,$\rightarrow$} it is done and \textbf{So\,$\rightarrow$} what the result means.}\par}
+
+\vspace{3mm}
 % ===================== THREE COLUMNS =====================
 \newcommand{\colw}{0.318\textwidth}
 \noindent
 % ---------------- COLUMN 1 ----------------
 \begin{minipage}[t]{\colw}
-\fontsize{22}{29}\selectfont
+\fontsize{21}{27}\selectfont
 
-\card{Motivation \& the answer up front}{%
-Calm days and wild days come in \textbf{streaks}: a coin that is volatile today
-tends to stay volatile tomorrow. We ask whether that is \emph{causal} --- does a
-coin's own volatility today \emph{raise} its volatility tomorrow, once the two
-are untangled?\par\medskip
-\key{Answer:} an instrumental-variables estimate of $\beta \approx 0.71$, stable
-across OLS, fixed effects, and 2SLS. We present it as causally-motivated but
-\key{unverified} --- our own placebo check pushes back (see Limitations).}
+\cardn{1}{Motivation \& the answer up front}{%
+Calm days and wild days come in \textbf{streaks}: a coin volatile today tends to
+stay volatile tomorrow. Is that \emph{causal} --- does a coin's own volatility
+today \emph{raise} its volatility tomorrow, once the two are untangled?
+\why{state the causal question first (\emph{두괄식}), before any method.}
+\sol{our answer is an IV estimate $\beta \approx 0.71$, stable across OLS, FE and
+2SLS --- presented as causally-motivated but \key{unverified}; our own placebo
+check (step 10) pushes back.}}
 
-\card{What we measure, on what data}{%
+\cardn{2}{What we measure, on what data}{%
 One observation $=$ one coin on one day: \textbf{10 coins, daily, 2020-01-01 to
 2025-10-29}, $N = 20{,}961$ coin-days (unbalanced --- Solana lists later). Two
-separate feeds: daily close-to-close returns from Binance daily candles, and a
-separately-imported daily realized-variance (RV) series built from 5-minute
-returns. \textbf{RV} $=$ each day's 5-minute returns squared and summed --- how
-much the coin bounced that day.}
+feeds: daily close-to-close returns (Binance candles) and a separate daily
+realized-variance (RV) series from 5-minute returns. \textbf{RV} $=$ a day's
+5-minute returns squared and summed --- how much the coin bounced.
+\why{pin down the unit and the two data sources before estimating anything.}
+\sol{this panel is what every later number is computed on.}}
 
-\card{Variables \& model (DGP)}{%
+\cardn{3}{Variables \& model (the DGP)}{%
 \begin{center}\fontsize{24}{30}\selectfont\color{accentdk}
 $\; y_{it} \;=\; \beta\, x_{it} \;+\; \alpha_i \;+\; \delta_t \;+\; \varepsilon_{it}\;$
 \end{center}\vspace{1mm}
@@ -110,110 +135,124 @@ $\beta$  & \textbf{persistence} --- the coefficient of interest\\[1mm]
 $z_{it}$ & \textbf{candidate instrument} --- log of the other coins' average raw RV\\[1mm]
 $\alpha_i,\delta_t$ & coin ($i$) and day ($t$) fixed effects; $\varepsilon_{it}$ error\\
 \end{tabular}}\par\vspace{1mm}
-\key{DGP concern:} shared market shocks or measurement error \emph{can} leave
-$x$ correlated with $\varepsilon$ even after FE. 2SLS estimates $\beta$ using the
-candidate $z$ --- a causal reading needs $z$ relevant \emph{and} exogenous
-(the latter is what we cannot verify).
+\why{name $y,x,\beta,z$ and the FE, so the one estimand is unambiguous.}
+\sol{$\beta$ is the single number the whole poster rests on; a causal reading of
+it needs $z$ relevant \emph{and} exogenous (the latter we cannot verify).}
 \fig{schema_persistence.pdf}{0.66}{Fig. 1. Same-coin persistence: today's $x$ $\to$ tomorrow's $y$.}}
 
-\card{Why a naive regression isn't causal}{%
-Two problems bias the causal reading of a plain regression of $y$ on $x$:\par\smallskip
+\cardn{4}{Why a naive regression isn't causal}{%
 \textbf{(1) Common drivers} --- market-wide forces move today's and tomorrow's
-volatility together, so part of the measured persistence is shared exposure, not
-a causal link (confounding).\par\smallskip
-\textbf{(2) Measurement error} --- RV is a noisy proxy for latent volatility, so
-noise in $x$ can distort the estimate.\par\medskip
-Either breaks OLS $\Rightarrow$ we need an \textbf{instrument}: variation in
-today's volatility plausibly unrelated to the error.}
+volatility together, so part of measured persistence is shared exposure
+(confounding). \textbf{(2) Measurement error} --- RV is a noisy proxy for latent
+volatility, so noise in $x$ can distort the estimate.
+\why{show plain OLS on $x$ is biased --- motivating the need for an instrument.}
+\sol{we need \textbf{exogenous} variation in today's volatility $\Rightarrow$ step 5.}}
 
-\card{Key terms}{%
+\begin{tikzpicture}
+\node[inner sep=0pt](g){\begin{minipage}{\dimexpr\linewidth-8mm}
+\colorbox{hdrbg}{\makebox[\dimexpr\linewidth-6mm][l]{\rule[-1.1ex]{0pt}{3.8ex}\titlefont\bfseries\fontsize{22}{26}\selectfont\textcolor{cardinaldk}{\textsc{Glossary}}\ \fontsize{16}{20}\selectfont\mdseries\itshape (reference --- not a step)}}\\[2mm]
+{\fontsize{19}{24}\selectfont
 \begin{tabular}{@{}p{0.30\linewidth}@{\hspace{2mm}}p{0.62\linewidth}@{}}
-\textbf{RV} & realized variance: daily sum of squared 5-min returns.\\[1.2mm]
-\textbf{Persistence $\beta$} & how strongly today's log RV carries into tomorrow's.\\[1.2mm]
-\textbf{Instrument ($z$)} & a lever that moves $x$ but (ideally) hits $y$ only through $x$.\\[1.2mm]
-\textbf{First stage} & regression of $x$ on $z$; $F$ measures its strength.\\[1.2mm]
-\textbf{Exclusion} & $z$ affects $y$ \emph{only} through $x$ --- the key IV assumption.\\[1.2mm]
-\textbf{2SLS} & two-stage least squares: IV estimate of $\beta$.\\[1.2mm]
-\textbf{AME} & average marginal effect: average local slope of a probability.\\[1.2mm]
+\textbf{RV} & realized variance: daily sum of squared 5-min returns.\\[1mm]
+\textbf{Persistence $\beta$} & how strongly today's log RV carries into tomorrow's.\\[1mm]
+\textbf{Instrument ($z$)} & a lever that moves $x$ but (ideally) hits $y$ only through $x$.\\[1mm]
+\textbf{First stage} & regression of $x$ on $z$; $F$ measures its strength.\\[1mm]
+\textbf{Exclusion} & $z$ affects $y$ \emph{only} through $x$ --- the key IV assumption.\\[1mm]
+\textbf{2SLS} & two-stage least squares: IV estimate of $\beta$.\\[1mm]
+\textbf{AME} & average marginal effect: average local slope of a probability.\\[1mm]
 \textbf{DiD} & difference-in-differences: treated-vs-control change around an event.\\
 \end{tabular}}
+\vspace{2mm}\end{minipage}};
+\draw[boxline,line width=1pt,rounded corners=3pt]($(g.north west)+(-3mm,3mm)$) rectangle ($(g.south east)+(3mm,-3mm)$);
+\end{tikzpicture}\par
 
 \end{minipage}\hfill
 % ---------------- COLUMN 2 ----------------
 \begin{minipage}[t]{\colw}
-\fontsize{22}{29}\selectfont
+\fontsize{21}{27}\selectfont
 
-\card{Borrow the rest of the market}{%
+\cardn{5}{The instrument: borrow the rest of the market}{%
 On a turbulent day the \emph{whole} market is turbulent, so the other coins'
 average volatility moves my coin's volatility today (relevance). The instrument
 is the log of the average \textbf{raw} RV of the other coins that day:
 \[ z_{it} = \log\!\Big[\tfrac{1}{n_t-1}\textstyle\sum_{j\neq i} RV_{jt}\Big]. \]
 \fig{schema_instrument.pdf}{0.67}{Fig. 2. Construction of $z$; solid $=$ first-stage relevance, dashed $=$ exclusion concern.}
-\key{Not a Bartik / shift-share design} (no exposure weights) --- a mechanically
-constructed market average, used as a candidate instrument.}
+\why{step 4 said we need exogenous variation in $x$; the rest of the market is a
+candidate source.}
+\sol{a mechanically-constructed \key{leave-one-out} market average --- \key{not a
+Bartik/shift-share} design (no exposure weights).}}
 
-\card{The instrument is strong (even if negative)}{%
+\cardn{6}{Does the instrument actually move $x$? (first stage)}{%
 \fig{fig1_first_stage.pdf}{0.46}{Fig. 3. First stage \emph{conditional on day FE} ($\delta_t$): strong but negative within-relation, $F \approx 80$.}
-Strong relevance: $F \approx 80 \gg 10$. The \emph{negative} sign is mechanical
---- with day fixed effects $\delta_t$ holding the day's total volatility fixed,
-if the other coins are high, my coin is relatively low. Direction is irrelevant
-for a valid instrument; strength is what matters.}
+The \emph{negative} sign is mechanical --- with day FE $\delta_t$ holding the
+day's total volatility fixed, if the other coins are high, my coin is relatively
+low. Sign is irrelevant; strength is what matters.
+\why{an instrument is only usable if it moves $x$ --- test relevance \emph{before}
+trusting 2SLS.}
+\sol{$F \approx 80 \gg 10$ \key{supports relevance}; exogeneity is a separate
+question, still to be scrutinised (step 10).}}
 
-\card{Headline: persistence across methods}{%
-\fig{fig2_methods.pdf}{0.46}{Fig. 4. Persistence coefficient across methods (95\% CI).}
-\begin{center}\fontsize{19}{24}\selectfont\textbf{\textcolor{cardinal}{First-stage $F \approx 80$ \quad\textbullet\quad Sargan $p = 0.357$ (over-ID not rejected)}}\end{center}\vspace{0.5mm}
-{\centering\fontsize{21}{26}\selectfont
-\begin{tabular}{@{}l c c c c@{}}
+\cardn{7}{Headline: persistence across methods}{%
+\begin{center}\fontsize{19}{24}\selectfont\textbf{\textcolor{cardinal}{First-stage $F \approx 80$ \quad\textbullet\quad Sargan $p = 0.357$ (over-ID not rejected)}}\end{center}\vspace{1mm}
+\begin{center}
+\colorbox{hdrbg}{\begin{minipage}{\dimexpr\linewidth-10mm}\vspace{1.5mm}\centering
+{\fontsize{24}{30}\selectfont
+\begin{tabular}{@{}l c >{\bfseries}c c c@{}}
 \toprule
- & OLS/FE & 2SLS & WLS$^\ast$ & Over-ID \\
+ & OLS/FE & \textbf{2SLS} & WLS$^\ast$ & Over-ID \\
 \midrule
-$\beta$ & 0.7052 & 0.7078 & 0.6818 & 0.7095 \\
+$\boldsymbol{\beta}$ & 0.7052 & 0.7078 & 0.6818 & 0.7095 \\
 SE      & (0.0100) & (0.0100) & (0.0211) & --- \\
 $N$     & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}951 \\
 \bottomrule
-\end{tabular}\par}\vspace{1.5mm}
-{\key{Interpretation:} the persistence coefficient is $\approx 0.71$ and barely
-moves across OLS, FE, 2SLS and WLS --- the estimate is \emph{stable}, not an
-artifact of one method.}\par\vspace{1.5mm}
-{\fontsize{18}{23}\selectfont Clustered SE (by coin) in parentheses; a dash means
-not reported. Over-ID row splits the \emph{mean-log-RV} instruments ($N=20{,}951$).
-$^\ast$WLS $=$ weighting after unweighted FE demeaning.}}
+\end{tabular}}\vspace{1.5mm}
+\end{minipage}}
+\end{center}\vspace{1mm}
+\fig{fig2_methods.pdf}{0.44}{Fig. 4. Persistence coefficient across methods (95\% CI).}
+\why{now that $z$ is strong, read $\beta$ across OLS/FE, 2SLS and a WLS check.}
+\sol{\key{$\beta \approx 0.71$} and barely moves across methods --- stable, not a
+one-method artifact. In the log--log fit, \key{1\% higher RV today $\approx$ 0.71\%
+higher next-day RV}; causality remains \emph{unverified}.}\par\vspace{1mm}
+{\fontsize{17}{22}\selectfont\textbf{2SLS} (bold) is the headline estimate.
+Clustered SE (by coin) in parentheses; a dash $=$ not reported. Over-ID row splits
+the \emph{mean-log-RV} instruments ($N=20{,}951$). $^\ast$WLS $=$ weighting after
+unweighted FE demeaning.}}
 
 \end{minipage}\hfill
 % ---------------- COLUMN 3 ----------------
 \begin{minipage}[t]{\colw}
-\fontsize{22}{29}\selectfont
+\fontsize{21}{27}\selectfont
 
-\card{Robustness: does it hold as a probability?}{%
+\cardn{8}{A different outcome: tail-risk probability}{%
 A ``\textbf{big move}'' $=$ tomorrow's $|r|$ in that coin's largest 10\% of
 absolute returns (threshold from the coin's full history $\Rightarrow$ in-sample).
 \fig{schema_bigmove.pdf}{0.52}{Fig. 5. Big-move classification rule.}
-Probit / logit, with the market term as an \emph{included} control (not
-IV-probit): the \textbf{probit average marginal effect} is $\approx 6.15$ pp per
-log-RV unit (logit agrees in sign) --- an average \emph{local} association, not a
-one-unit jump.}
+Probit / logit with the market term as an \emph{included} control (not IV-probit).
+\why{a \emph{different} outcome --- does today's volatility also raise the
+\emph{probability} of an extreme move, not just the mean? This is not a re-test of $\beta$.}
+\sol{probit \textbf{AME} $\approx 6.15$ pp per log-RV unit (logit agrees in sign)
+--- an average \key{local} association (a slope), not a one-unit jump.}}
 
-\card{A separate lens: event studies (DiD)}{%
-A \emph{separate} event-based comparison --- it measures event effects on RV and
-does \textbf{not} validate $\beta$.
+\cardn{9}{A separate question: event studies (DiD)}{%
 \fig{schema_did.pdf}{0.61}{Fig. 6. DiD design: treated vs comparison, $\pm$90-day estimate / $\pm$60-day plot window.}
 Spot-ETF (2024-01-10): DiD $+0.21$, imprecise ($t=1.6$); China ban (2021-05-21):
-$\approx 0$. Pre-trend slopes are descriptive, not tests --- no ``passes
-parallel trends'' claim.\par\smallskip
-\key{Interpretation:} the same tool is credible for neither event here --- a
-market-wide shock leaves no clean control group.}
+$\approx 0$ but also imprecise. Pre-trend slopes are descriptive, not tests.
+\why{a \emph{separate} event question --- do real-world shocks move volatility? ---
+\key{not} a validation of $\beta$.}
+\sol{credible for \emph{neither} event: a market-wide shock leaves no clean control
+group, and an imprecise estimate is \key{not} proof of zero. No ``passes parallel
+trends'' claim.}}
 
-\card{Discussion \& honest limitations}{%
-The estimate is large and stable, but we stop short of calling it structural ---
-a lead-instrument sensitivity check raises the main concern:
+\cardn{10}{Discussion: stress-test our own causal claim}{%
 \fig{fig_placebo.pdf}{0.56}{Fig. 7. Lead-instrument check: a future-market instrument gives a \emph{larger} $\beta$ (0.71 vs 1.46) --- a warning for exogeneity, not a proof of failure.}
-\key{A placebo lead-instrument is larger} ($\beta \approx 1.46 > 0.71$), raising
-a real exclusion concern --- the causal reading stays unverified. A
-non-significant Sargan is not proof of validity; with $\sim$10 coins, cluster
-inference is approximate. \key{No} market-beating or first-in-literature claim.\par\medskip
+\why{return to the causal reading of step 7 and try to \emph{break} it with a
+placebo lead-instrument.}
+\sol{the placebo comes out \key{larger} ($\beta \approx 1.46 > 0.71$) --- a real
+exclusion concern, so the causal reading stays \key{unverified}. A non-significant
+Sargan isn't proof of validity; with $\sim$10 coins cluster inference is
+approximate. \key{No} market-beating or first-in-literature claim.}\par\smallskip
 \textbf{Takeaway:} crypto volatility persistence is large and robust \emph{as an
-estimate} ($\approx 0.71$) --- and we are honest about how far the causal reading
-goes.}
+estimate} ($\approx 0.71$) --- and we are honest about how far the causal reading goes.}
 
 {\fontsize{17}{21}\selectfont\vspace{2mm}
 \textbf{References.}\, [1] Andersen \& Bollerslev (1998), realized variance.\,
