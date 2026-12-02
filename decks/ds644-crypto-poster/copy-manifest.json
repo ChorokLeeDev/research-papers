@@ -4,19 +4,19 @@
   "note": "copied snapshot; PRIMARY = poster.pdf (single A0) + poster_a4_tiles.pdf; source-of-truth is the course repo",
   "files_sha256": {
     "a0_preview.png": "7a4fbf1c6989ee1a4305de5f9646bd76f0ba9615957a134fa293affcd858d285",
-    "figures/fig1_first_stage.pdf": "370eaf34c3086bea52b4b31cbd0aec7488f7c40ded069b5691a37e773aadc397",
-    "figures/fig2_methods.pdf": "6c6fd72e3489a0f77a20f10f9e4898b383dffefc3d6b52a4ec9ae7042bd39872",
-    "figures/fig4_did_trends.pdf": "e5d20cbc9425c4945322de1adce0b3c064c41689a1f698053a9804064c239e00",
-    "figures/fig_placebo.pdf": "83e9ac4d9f477e19b19c1109f3b2d6fa6d546ce7240d6508a9821eaaf5d5c988",
-    "figures/schema_bigmove.pdf": "27e65311d99d9afb1db106ce99ede5f207c177f102e0faf96afc47f0c706b7ab",
-    "figures/schema_did.pdf": "97be0eadca9f145b3f95827dd480185da4bb5f9fdf1cbccccfaf5e62c2122fc2",
-    "figures/schema_instrument.pdf": "f850969484afd325c51e27c69dc6d8d961561a3b9ba78dc657165fcd50be4811",
-    "figures/schema_persistence.pdf": "602cc2b9f773a408f5cbacfd17a14e199ba7fefd39e29f1b141c3008eac0276b",
+    "figures/fig1_first_stage.pdf": "2d3558320ebd38205c0e728572c1c00b41f75a599bf5cf52c2b6e3c8850edb8f",
+    "figures/fig2_methods.pdf": "49879c625f96cefbdb388f8ac9cf2e2fe5c7c82e9c2eccb81ee613f924864deb",
+    "figures/fig4_did_trends.pdf": "ca7a45e74539c15e36a734e086a3c6910a2a05f0c9730df3977a8a6300f0f519",
+    "figures/fig_placebo.pdf": "e05142dbe38d89f87361bf5445cc65575f618534a7c4789ef72cdc90624feab5",
+    "figures/schema_bigmove.pdf": "1eff33dbec52cd65096111a017934ae318e497eb1bfb7a6895b55705d9e626d8",
+    "figures/schema_did.pdf": "3bb3d9e3502d33bb76128702cd15ac6ddf718c3a860790b7fa004b7f6a53ef4f",
+    "figures/schema_instrument.pdf": "0b26bc0c8ff6b862fbf2d18336fe50580638d30c7485f85f4bd7cedcc20aa028",
+    "figures/schema_persistence.pdf": "973370a00aead1ae5b5b01c465abb5da812c3edcadfa8c7fad788d8d41afc1ff",
     "panels.pdf": "68323f4fd1d5b247e322cee9fb0ab8d52fc5bc1dee44754945f2c4829322c93a",
     "panels.pptx": "37ef33e58ceea189c20e235ca2a2769bdc453f86fb8ba8642bf10ab90625c2c8",
-    "poster.pdf": "12f510d43840303a77db5917660a83ecd34fa022ee13c691fb07f460a1374a40",
-    "poster.tex": "34c91a7e7b3405b3e5565001013686b424b810662e566f8071d408932fbf841e",
-    "poster_a4_tiles.pdf": "371140ee69bc46e1478f345e30150a8854a71c65303e44361f1c42b12abad70c",
+    "poster.pdf": "ba09a6309e3e6f9834f80f83ff2fb1b9ebda582a651cc1e35c39236d23ebdc7c",
+    "poster.tex": "ae06f1ce11e21033d97b32545df4488452401d25e7b03fc5ccb04593f630b382",
+    "poster_a4_tiles.pdf": "f304055620e400997ce4703c9f96129baf1e2651fbb6d600b2a2a047d9d2880b",
     "poster_text.md": "edde2e85d27a03c5e99decfbfb0da4bc217cd1a3a141a620852eab84195a184d",
     "print_and_mount.md": "96a4def7a5447f3bc7ac939effe155652981d735e094e3d699158d1104597ce8",
     "revise-dec4.txt": "3e8d1e4b2a6cb3de8e745a6207092163fe916cab393d0ec01dc8c1057ceae2ab",
@@ -24,6 +24,6 @@
     "slides.tex": "c894d355a4f7ae8012fa5834c5b605abc75c4cf39c77e672cb7e8e87bfbd6236",
     "source_audit.json": "db985b4073e85d1f22a4adf83b4dccf7ec1bff1237633ee1cfae868808d357f9",
     "speaking-notes.md": "a7adc6c884d6dec03b3aa14955cded73e6477b348b163c494e39a27f4fcffe90",
-    "speech-6min.md": "5a9099e644793f982f8872c4134c074e4cb1b7f79f48e6a65848c045bb50821c"
+    "speech-6min.md": "927e5484c5668b38204fb8e1ff5782cc351f5a6757ff5d39b67b3c9875c7ee28"
   }
 }

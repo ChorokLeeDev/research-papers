@@ -73,6 +73,12 @@ differences around two shocks — the 2024 spot-ETF approval and the 2021 China
 ban. This is a separate question, event effects on volatility, and it does *not*
 validate my estimate — I read it as descriptive."
 
+> **✂ Short version (~15 s, if a round is tight or you were interrupted):**
+> "I also check extreme tail moves with a probit — about a six-percentage-point
+> jump per log-unit — and run a descriptive event study around the spot-ETF and
+> China-ban shocks, though neither cleanly identifies β." *(Using this instead of
+> the full paragraph brings the core talk to ~5:00, leaving a ~60 s Q&A buffer.)*
+
 **[5:15 — Honest limitations + takeaway]**  (~34 s, 80 words at ~140 wpm)
 "Now the honesty. My main caveat: a lead-instrument sensitivity check comes out
 *larger* than the actual — about 1.46 versus 0.71. That's a warning on exogeneity,

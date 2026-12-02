@@ -153,15 +153,16 @@ is the log of the average \textbf{raw} RV of the other coins that day:
 constructed market average, used as a candidate instrument.}
 
 \card{The instrument is strong (even if negative)}{%
-\fig{fig1_first_stage.pdf}{0.46}{Fig. 3. First stage: strong but negative within-relation, $F \approx 80$.}
+\fig{fig1_first_stage.pdf}{0.46}{Fig. 3. First stage \emph{conditional on day FE} ($\delta_t$): strong but negative within-relation, $F \approx 80$.}
 Strong relevance: $F \approx 80 \gg 10$. The \emph{negative} sign is mechanical
---- hold the day's total volatility fixed, and if the other coins are high, my
-coin is relatively low. Direction is irrelevant for a valid instrument; strength
-is what matters.}
+--- with day fixed effects $\delta_t$ holding the day's total volatility fixed,
+if the other coins are high, my coin is relatively low. Direction is irrelevant
+for a valid instrument; strength is what matters.}
 
 \card{Headline: persistence across methods}{%
 \fig{fig2_methods.pdf}{0.46}{Fig. 4. Persistence coefficient across methods (95\% CI).}
-\vspace{-1mm}{\centering\fontsize{21}{26}\selectfont
+\begin{center}\fontsize{19}{24}\selectfont\textbf{\textcolor{cardinal}{First-stage $F \approx 80$ \quad\textbullet\quad Sargan $p = 0.357$ (over-ID not rejected)}}\end{center}\vspace{0.5mm}
+{\centering\fontsize{21}{26}\selectfont
 \begin{tabular}{@{}l c c c c@{}}
 \toprule
  & OLS/FE & 2SLS & WLS$^\ast$ & Over-ID \\
@@ -175,9 +176,8 @@ $N$     & 20{,}961 & 20{,}961 & 20{,}961 & 20{,}951 \\
 moves across OLS, FE, 2SLS and WLS --- the estimate is \emph{stable}, not an
 artifact of one method.}\par\vspace{1.5mm}
 {\fontsize{18}{23}\selectfont Clustered SE (by coin) in parentheses; a dash means
-not reported in the frozen results. First-stage $F=80$; Sargan $p=0.357$ on the
-over-ID row (split \emph{mean-log-RV} instruments, $N=20{,}951$).
-$^\ast$WLS $=$ weighting after unweighted FE demeaning, not an exact weighted fit.}}
+not reported. Over-ID row splits the \emph{mean-log-RV} instruments ($N=20{,}951$).
+$^\ast$WLS $=$ weighting after unweighted FE demeaning.}}
 
 \end{minipage}\hfill
 % ---------------- COLUMN 3 ----------------
